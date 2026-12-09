@@ -5,6 +5,7 @@
 - [modules](modules/) — правила действующих модулей, один BR на файл.
 - [planned-business-rules.md](planned-business-rules.md) — будущие области.
 - [decisions](decisions/) — принятые архитектурные решения.
+- [architecture.md](architecture.md) — целевой архитектурный стандарт и порядок перехода.
 - [templates](templates/) — формы UC, BR и ADR.
 
 Проверка документов: `python3 scripts/check.py`. Проверка соответствия владельцев модулей с соседним backend: `python3 scripts/check.py --backend-root ../backend`. Состояние реализации и задачи — [Project TutorFlow](https://github.com/orgs/tutor-flow-org/projects/1).
