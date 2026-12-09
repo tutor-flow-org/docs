@@ -112,7 +112,10 @@ def check_document_locations(root, issues, backend_root=None):
             issues.append(f"{path.relative_to(root)}: имя файла должно соответствовать одному UC")
 
     for path in root.glob(MODULE_RULE_DOCUMENTS):
-        if backend_root is not None and not (backend_root / "app/modules" / path.parent.name).is_dir():
+        if backend_root is not None and not any(
+            (backend_root / layout / path.parent.name).is_dir()
+            for layout in ("src/tutorflow/modules", "app/modules")
+        ):
             issues.append(f"{path.relative_to(root)}: модуль отсутствует в backend")
 
         content = path.read_text(encoding="utf-8")
