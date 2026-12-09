@@ -1,0 +1,184 @@
+{
+  "number": 111,
+  "title": "UC-008: Преподаватель проводит и завершает занятие",
+  "body": "## Задача\n\n[Issue tutor-flow-org/docs#10 — UC-008 — Преподаватель проводит и завершает занятие](https://github.com/tutor-flow-org/docs/issues/10)\n\n## Результат\n\nПреподаватель вручную фиксирует результат занятия и посещаемость; необработанные уроки доступны отдельным списком.\n\n- Результат проведения, согласование, отмена и посещаемость хранятся раздельно.\n- Исправления проверяют версию и сохраняют историю, участник видит только собственную отметку.\n- API закрытия и очереди, миграция и регрессии прав, гонок и отката транзакции.\n\n## Проверки\n\n- [x] Критерии задач проверены.\n- [x] Сквозной сценарий проверен.\n- [x] Авторское ревью проведено.",
+  "state": "closed",
+  "draft": false,
+  "created_at": "2026-11-27T18:10:05Z",
+  "updated_at": "2026-11-27T18:14:59Z",
+  "closed_at": "2026-11-27T18:14:56Z",
+  "merged_at": "2026-11-27T18:14:56Z",
+  "merge_commit_sha": "a8688d08c4892f536bbd8a9a6bd9130ade274aba",
+  "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/111",
+  "author": "qubeyond",
+  "base": {
+    "ref": "dev",
+    "sha": "344066710b143379219a5472bdb228aceffd6119"
+  },
+  "head": {
+    "ref": "add/uc-008",
+    "sha": "0cd019a9f0e93d7eef40c58e27878023a0e821d8"
+  },
+  "files": [
+    {
+      "filename": "backend/app/composition.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/application/lesson_ports.py",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/application/services/lesson_collection.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/application/services/lesson_completion.py",
+      "status": "added",
+      "additions": 84,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/domain/completion.py",
+      "status": "added",
+      "additions": 15,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/domain/lessons.py",
+      "status": "modified",
+      "additions": 49,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/domain/values.py",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/infrastructure/persistence/lesson_models.py",
+      "status": "modified",
+      "additions": 9,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/app/modules/scheduling/infrastructure/persistence/lesson_repository.py",
+      "status": "modified",
+      "additions": 34,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/infrastructure/persistence/lesson_snapshots.py",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/presentation/http/completion_router.py",
+      "status": "added",
+      "additions": 91,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/presentation/http/lesson_problems.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/presentation/http/lesson_router.py",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/presentation/http/lesson_schemas.py",
+      "status": "modified",
+      "additions": 9,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/shared/presentation/problems.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/migrations/versions/0016_completion.py",
+      "status": "added",
+      "additions": 53,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/pyproject.toml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/tests/test_lesson_completion.py",
+      "status": "added",
+      "additions": 172,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/tests/test_lesson_completion_domain.py",
+      "status": "added",
+      "additions": 46,
+      "deletions": 0
+    },
+    {
+      "filename": "tests/rule-map.json",
+      "status": "modified",
+      "additions": 35,
+      "deletions": 0
+    }
+  ],
+  "conversation": [],
+  "reviews": [
+    {
+      "body": "Авторское ревью: факт проведения отделён от согласования и отмены; посещаемость индивидуальная, личная заметка не попадает участнику. Проверены запрет раннего закрытия, права и CSRF, конкурентные версии, чужие и дублированные отметки, откат при сбое истории и соответствие схемы. Автоматическое проведение не запускается. Это проверка автора, не независимый approval.",
+      "submitted_at": "2026-11-27T18:12:05Z",
+      "state": "COMMENTED",
+      "commit_id": "0cd019a9f0e93d7eef40c58e27878023a0e821d8",
+      "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/111#pullrequestreview-6091952371",
+      "author": "qubeyond"
+    }
+  ],
+  "review_comments": [],
+  "commits": [
+    {
+      "sha": "545a0474e89f66b284f2c2293cd84ed5846d7569",
+      "message": "add(scheduling): разделить проведение и посещаемость (Issue #105, Issue #106)",
+      "author": "qubeyond",
+      "date": "2026-11-27T18:09:59Z"
+    },
+    {
+      "sha": "67b9f28eaebefd12de4797ff6f871065e640e289",
+      "message": "add(scheduling): сохранять результат и персональные отметки (Issue #107)",
+      "author": "qubeyond",
+      "date": "2026-11-27T18:09:59Z"
+    },
+    {
+      "sha": "0cd019a9f0e93d7eef40c58e27878023a0e821d8",
+      "message": "add(scheduling): ручное закрытие и очередь занятий (Issue #96)",
+      "author": "qubeyond",
+      "date": "2026-11-27T18:09:59Z"
+    }
+  ],
+  "destination_repositories": [
+    "backend",
+    "ops"
+  ],
+  "migration_resolution": {
+    "note": "Включён в перенесённую историю.",
+    "continuation": ""
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "number": 201,
+  "title": "UC-013: Преподаватель назначает учебную работу",
+  "body": "## Задача\n\n[Issue #158 — UC-013: Преподаватель назначает учебную работу](https://github.com/tutor-flow-org/tutorflow/issues/158)\n\n## Результат\n\n- Добавлено назначение учебной работы выбранным ученикам, в том числе участникам групп, с фиксацией состава и снимка материалов.\n- Реализованы сроки, отложенное открытие, правки неначатых работ, отмена и просмотр получателей.\n- Добавлены ограничения прав, идемпотентность, миграция 0021, тесты API и PostgreSQL.\n\n## Проверки\n\n- [x] Критерии задач и бизнес-правила проверены.\n- [x] Адресные API и интеграционные тесты реализованы.\n- [x] Авторское ревью сценария и схем выполнено.\n- [x] Миграция и контроль доступа проверены.",
+  "state": "closed",
+  "draft": false,
+  "created_at": "2026-11-29T19:19:51Z",
+  "updated_at": "2026-11-29T19:24:43Z",
+  "closed_at": "2026-11-29T19:24:40Z",
+  "merged_at": "2026-11-29T19:24:40Z",
+  "merge_commit_sha": "fe6810e475cc6dba147a44723466a65afd1d1fd8",
+  "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/201",
+  "author": "qubeyond",
+  "base": {
+    "ref": "dev",
+    "sha": "4bb2d5af5e3e133a32f8695332390d906a74b5cf"
+  },
+  "head": {
+    "ref": "add/uc-013",
+    "sha": "ee995525db3dda3870fee25cbaf8819a09654d12"
+  },
+  "files": [
+    {
+      "filename": "backend/app/api_v1.py",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/composition.py",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/dependencies.py",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/integrations/assignments.py",
+      "status": "added",
+      "additions": 51,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/assignments/application/services/work.py",
+      "status": "added",
+      "additions": 325,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/assignments/application/services/work_recipients.py",
+      "status": "added",
+      "additions": 119,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/assignments/application/services/work_sources.py",
+      "status": "added",
+      "additions": 99,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/assignments/application/work_contracts.py",
+      "status": "added",
+      "additions": 88,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/assignments/application/work_ports.py",
+      "status": "added",
+      "additions": 65,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/assignments/domain/work.py",
+      "status": "added",
+      "additions": 132,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/assignments/infrastructure/persistence/repository.py",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/app/modules/assignments/infrastructure/persistence/work_models.py",
+      "status": "added",
+      "additions": 100,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/assignments/infrastructure/persistence/work_repository.py",
+      "status": "added",
+      "additions": 300,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/assignments/presentation/http/problems.py",
+      "status": "modified",
+      "additions": 12,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/assignments/presentation/http/work_router.py",
+      "status": "added",
+      "additions": 205,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/assignments/presentation/http/work_schemas.py",
+      "status": "added",
+      "additions": 279,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/public.py",
+      "status": "added",
+      "additions": 23,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/persistence.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/shared/presentation/problems.py",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/migrations/versions/0021_assigned_work.py",
+      "status": "added",
+      "additions": 99,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/pyproject.toml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/tests/test_assigned_work.py",
+      "status": "added",
+      "additions": 447,
+      "deletions": 0
+    },
+    {
+      "filename": "tests/rule-map.json",
+      "status": "modified",
+      "additions": 80,
+      "deletions": 2
+    }
+  ],
+  "conversation": [],
+  "reviews": [],
+  "review_comments": [],
+  "commits": [
+    {
+      "sha": "ee995525db3dda3870fee25cbaf8819a09654d12",
+      "message": "add(backend): назначение индивидуальных учебных работ (Issue #176, Issue #177, Issue #178, Issue #179, Issue #180, Issue #181, Issue #182, Issue #183, Issue #184, Issue #185, Issue #186, Issue #187, Issue #188)",
+      "author": "qubeyond",
+      "date": "2026-11-28T20:32:52Z"
+    }
+  ],
+  "destination_repositories": [
+    "backend",
+    "ops"
+  ],
+  "migration_resolution": {
+    "note": "Включён в перенесённую историю.",
+    "continuation": ""
+  }
+}

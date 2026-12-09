@@ -1,0 +1,329 @@
+{
+  "number": 69,
+  "title": "UC-004: Преподаватель управляет группой",
+  "body": "## Задача\n\n[Issue tutor-flow-org/docs#6 — UC-004 — Преподаватель управляет группой](https://github.com/tutor-flow-org/docs/issues/6)\n\n## Результат\n\nПреподаватель управляет самостоятельными группами, составом и персональными ценами через API; ученик и взрослый видят только собственное участие.\n\n- Создание, изменение, архив, восстановление и удаление групп; одинаковые названия и пустые группы разрешены.\n- Участники — собственные действующие карточки; персональная стоимость в RUB и вычисленная сумма без изменения индивидуальных профилей.\n- Отдельные проекции ученика и взрослого скрывают чужой состав, заметки, цены и общую сумму.\n- Архив карточки атомарно прекращает членство во всех группах; восстановление требует ручного добавления. PostgreSQL защищает владельца и уникальность.\n- Согласованы границы UC-005–UC-006; занятия, материалы, уведомления и платежи не подменяются заглушками.\n\n## Проверки\n\n- [x] Критерии задач проверены.\n- [x] Сквозной сценарий проверен.\n- [x] Авторское ревью проведено.",
+  "state": "closed",
+  "draft": false,
+  "created_at": "2026-11-26T07:57:50Z",
+  "updated_at": "2026-11-26T08:01:40Z",
+  "closed_at": "2026-11-26T08:01:37Z",
+  "merged_at": "2026-11-26T08:01:37Z",
+  "merge_commit_sha": "1ffd41b95250de92caea7d99718bcf316629212d",
+  "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/69",
+  "author": "qubeyond",
+  "base": {
+    "ref": "dev",
+    "sha": "4e48ca56f107296860d7f8de8c58d63d5d3b47e8"
+  },
+  "head": {
+    "ref": "add/uc-004",
+    "sha": "1f5c29a9339cf4f69c2f45d92f2e6e91eebc3832"
+  },
+  "files": [
+    {
+      "filename": "backend/app/api_v1.py",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/composition.py",
+      "status": "modified",
+      "additions": 14,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/dependencies.py",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/integrations/groups.py",
+      "status": "added",
+      "additions": 60,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/integrations/students.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/main.py",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/groups/application/contracts.py",
+      "status": "added",
+      "additions": 33,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/groups/application/ports.py",
+      "status": "added",
+      "additions": 54,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/groups/application/services/access.py",
+      "status": "added",
+      "additions": 32,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/groups/application/services/collection.py",
+      "status": "added",
+      "additions": 14,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/groups/application/services/groups.py",
+      "status": "added",
+      "additions": 67,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/groups/application/services/memberships.py",
+      "status": "added",
+      "additions": 89,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/groups/application/services/participation.py",
+      "status": "added",
+      "additions": 43,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/groups/domain/entities.py",
+      "status": "added",
+      "additions": 47,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/groups/domain/exceptions.py",
+      "status": "added",
+      "additions": 7,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/groups/domain/values.py",
+      "status": "added",
+      "additions": 50,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/groups/infrastructure/persistence/models.py",
+      "status": "added",
+      "additions": 58,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/groups/infrastructure/persistence/repository.py",
+      "status": "added",
+      "additions": 158,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/groups/presentation/http/participation_router.py",
+      "status": "added",
+      "additions": 52,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/groups/presentation/http/problems.py",
+      "status": "added",
+      "additions": 25,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/groups/presentation/http/router.py",
+      "status": "added",
+      "additions": 189,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/groups/presentation/http/schemas.py",
+      "status": "added",
+      "additions": 111,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/groups/public.py",
+      "status": "added",
+      "additions": 8,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/students/application/ports.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/students/application/services/cards.py",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/students/public.py",
+      "status": "added",
+      "additions": 25,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/persistence.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/app/shared/presentation/problems.py",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/migrations/versions/0011_groups.py",
+      "status": "added",
+      "additions": 55,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/pyproject.toml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/tests/test_groups_api.py",
+      "status": "added",
+      "additions": 319,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/tests/test_groups_domain.py",
+      "status": "added",
+      "additions": 49,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/tests/test_groups_storage.py",
+      "status": "added",
+      "additions": 109,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/decisions/adr-008-group-context.md",
+      "status": "added",
+      "additions": 31,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/decisions/adr-009-group-membership-transaction.md",
+      "status": "added",
+      "additions": 29,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/modules/groups/business-rules.md",
+      "status": "added",
+      "additions": 12,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/modules/scheduling/business-rules.md",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 6
+    },
+    {
+      "filename": "docs/planned-business-rules.md",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 10
+    },
+    {
+      "filename": "docs/use-cases/uc-004-manage-groups.md",
+      "status": "modified",
+      "additions": 40,
+      "deletions": 8
+    },
+    {
+      "filename": "docs/use-cases/uc-005-create-lesson.md",
+      "status": "modified",
+      "additions": 17,
+      "deletions": 1
+    },
+    {
+      "filename": "docs/use-cases/uc-006-repeat-lessons.md",
+      "status": "modified",
+      "additions": 19,
+      "deletions": 1
+    },
+    {
+      "filename": "scripts/checks.json",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "tests/rule-map.json",
+      "status": "modified",
+      "additions": 57,
+      "deletions": 0
+    }
+  ],
+  "conversation": [
+    {
+      "body": "Авторское ревью UC-004 перед слиянием, head `1f5c29a9339cf4f69c2f45d92f2e6e91eebc3832`.\n\nПроверены все восемь подзадач Issue tutor-flow-org/docs#6:\n\n- Issue tutor-flow-org/backend#37, Issue tutor-flow-org/backend#39: отдельная группа, пустое создание, одинаковые названия и независимый контекст без фиктивной истории будущих модулей.\n- Issue tutor-flow-org/backend#38, Issue tutor-flow-org/backend#40: только свои действующие карточки, несколько групп, отсутствие дубликатов и сохранность индивидуальных условий.\n- Issue tutor-flow-org/backend#41: архив сохраняет состав и блокирует изменения; восстановление и удаление сохраняют карточки и аккаунты.\n- Issue tutor-flow-org/backend#42: персональные точные цены в RUB, вычисляемая сумма, нулевая цена и сумма больше предела одного участника без переполнения; единый денежный формат.\n- Issue tutor-flow-org/backend#43: ученик и взрослый видят только собственное участие без чужого состава, заметок и цен; отключение от карточки прекращает текущий доступ.\n- Issue tutor-flow-org/backend#44: архив карточки атомарно удаляет членства без автоматического возвращения; гонка добавления, откат сбоя очистки, миграция существующих карточек и ограничения PostgreSQL проверены.\n\nЛокально прошли 180 backend-тестов и браузерные сценарии; после исправления типизации повторный PR-прогон прошёл. Полный CI текущего head также зелёный: https://github.com/tutor-flow-org/tutorflow/actions/runs/45779241681. CodeQL обоих языков, Dependency Review и контракты прошли; открытых предупреждений CodeQL нет.\n\nБлокирующих замечаний в согласованных границах не осталось. Занятия и другие виды групповых действий реализуются отдельными UC; текущий API их не имитирует.",
+      "created_at": "2026-11-26T08:01:32Z",
+      "updated_at": "2026-11-26T08:01:32Z",
+      "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/69#issuecomment-7186097830",
+      "author": "qubeyond"
+    }
+  ],
+  "reviews": [],
+  "review_comments": [],
+  "commits": [
+    {
+      "sha": "d7e358db14615b4201bfa1d48760b8789245f726",
+      "message": "document(docs): группы и следующие сценарии расписания (Issue #58)",
+      "author": "qubeyond",
+      "date": "2026-11-26T07:56:31Z"
+    },
+    {
+      "sha": "dd5fe3c23e679b172c0caf3e8bc3e049f95ea727",
+      "message": "add(backend): группы и атомарный жизненный цикл состава (Issue #61, Issue #62, Issue #63, Issue #64, Issue #65, Issue #66, Issue #68)",
+      "author": "qubeyond",
+      "date": "2026-11-26T07:56:31Z"
+    },
+    {
+      "sha": "a8f3842e87dd6b0952d9646fae46b7464697c6e8",
+      "message": "add(backend): API групп и изоляция собственного участия (Issue #61, Issue #62, Issue #65, Issue #66, Issue #67, Issue #68)",
+      "author": "qubeyond",
+      "date": "2026-11-26T07:56:31Z"
+    },
+    {
+      "sha": "1f5c29a9339cf4f69c2f45d92f2e6e91eebc3832",
+      "message": "fix(backend): единый формат персональных и суммарных цен (Issue #66)",
+      "author": "qubeyond",
+      "date": "2026-11-26T07:57:45Z"
+    }
+  ],
+  "destination_repositories": [
+    "agents",
+    "backend",
+    "docs",
+    "ops"
+  ],
+  "migration_resolution": {
+    "note": "Включён в перенесённую историю.",
+    "continuation": ""
+  }
+}

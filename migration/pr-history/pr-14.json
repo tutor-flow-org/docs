@@ -1,0 +1,75 @@
+{
+  "number": 14,
+  "title": "build(deps-dev): bump @types/node from 24.19.2 to 26.6.6 in /frontend in the javascript group across 1 directory",
+  "body": "Bumps the javascript group with 1 update in the /frontend directory: [@types/node](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/node).\n\nUpdates `@types/node` from 24.19.2 to 26.6.6\n<details>\n<summary>Commits</summary>\n<ul>\n<li>See full diff in <a href=\"https://github.com/DefinitelyTyped/DefinitelyTyped/commits/HEAD/types/node\">compare view</a></li>\n</ul>\n</details>\n<br />\n\n\n[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=@types/node&package-manager=npm_and_yarn&previous-version=24.19.2&new-version=26.6.6)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)\n\nDependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.\n\n[//]: # (dependabot-automerge-start)\n[//]: # (dependabot-automerge-end)\n\n---\n\n<details>\n<summary>Dependabot commands and options</summary>\n<br />\n\nYou can trigger Dependabot actions by commenting on this PR:\n- `@dependabot rebase` will rebase this PR\n- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it\n- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency\n- `@dependabot ignore <dependency name> major version` will close this group update PR and stop Dependabot creating any more for the specific dependency's major version (unless you unignore this specific dependency's major version or upgrade to it yourself)\n- `@dependabot ignore <dependency name> minor version` will close this group update PR and stop Dependabot creating any more for the specific dependency's minor version (unless you unignore this specific dependency's minor version or upgrade to it yourself)\n- `@dependabot ignore <dependency name>` will close this group update PR and stop Dependabot creating any more for the specific dependency (unless you unignore this specific dependency or upgrade to it yourself)\n- `@dependabot unignore <dependency name>` will remove all of the ignore conditions of the specified dependency\n- `@dependabot unignore <dependency name> <ignore condition>` will remove the ignore condition of the specified dependency and ignore conditions\n\n\n</details>",
+  "state": "closed",
+  "draft": false,
+  "created_at": "2026-11-25T07:30:52Z",
+  "updated_at": "2026-11-25T08:17:22Z",
+  "closed_at": "2026-11-25T08:17:19Z",
+  "merged_at": null,
+  "merge_commit_sha": "79aa6bb0be68efe14d354207c2d6a0ec54a63159",
+  "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/14",
+  "author": "dependabot[bot]",
+  "base": {
+    "ref": "dev",
+    "sha": "d4cf61228942b7c10b3bce74db20118822acbb69"
+  },
+  "head": {
+    "ref": "dependabot/npm_and_yarn/frontend/dev/javascript-ad441a7b4e",
+    "sha": "f318b63f4d0533f4b69e51008ec543347fcca869"
+  },
+  "files": [
+    {
+      "filename": "frontend/package-lock.json",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 8
+    },
+    {
+      "filename": "frontend/package.json",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    }
+  ],
+  "conversation": [
+    {
+      "body": "Runtime проекта ограничен Node 24, поэтому major-обновление @types/node до 26 сейчас не принимаем. Сохраняем типы для целевого runtime; major-обновления этой зависимости будут исключены из расписания до отдельного обновления Node.",
+      "created_at": "2026-11-25T08:17:18Z",
+      "updated_at": "2026-11-25T08:17:18Z",
+      "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/14#issuecomment-7156840776",
+      "author": "qubeyond"
+    },
+    {
+      "body": "This pull request was built based on a group rule. Closing it will not ignore any of these versions in future pull requests.\n\nTo ignore these dependencies, configure [ignore rules](https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file#ignore) in dependabot.yml",
+      "created_at": "2026-11-25T08:17:22Z",
+      "updated_at": "2026-11-25T08:17:22Z",
+      "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/14#issuecomment-7156842006",
+      "author": "dependabot[bot]"
+    }
+  ],
+  "reviews": [],
+  "review_comments": [],
+  "commits": [
+    {
+      "sha": "26a19fc6b91dc1d2981cfb19fa138ea5953ad340",
+      "message": "build(deps-dev): bump @types/node\n\nBumps the javascript group with 1 update in the /frontend directory: [@types/node](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/node).\n\n\nUpdates `@types/node` from 24.19.2 to 26.6.6\n- [Release notes](https://github.com/DefinitelyTyped/DefinitelyTyped/releases)\n- [Commits](https://github.com/DefinitelyTyped/DefinitelyTyped/commits/HEAD/types/node)\n\n---\nupdated-dependencies:\n- dependency-name: \"@types/node\"\n  dependency-version: 26.6.6\n  dependency-type: direct:development\n  update-type: version-update:semver-major\n  dependency-group: javascript\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+      "author": "dependabot[bot]",
+      "date": "2026-11-25T07:30:50Z"
+    },
+    {
+      "sha": "f318b63f4d0533f4b69e51008ec543347fcca869",
+      "message": "Merge branch 'dev' into dependabot/npm_and_yarn/frontend/dev/javascript-ad441a7b4e",
+      "author": "qubeyond",
+      "date": "2026-11-25T07:41:32Z"
+    }
+  ],
+  "destination_repositories": [
+    "frontend"
+  ],
+  "migration_resolution": {
+    "note": "Историческая запись; не слит.",
+    "continuation": ""
+  }
+}

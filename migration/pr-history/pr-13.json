@@ -1,0 +1,163 @@
+{
+  "number": 13,
+  "title": "Настроить GitHub-процесс организации",
+  "body": "## Задача\n\n[Issue tutor-flow-org/.github#2 — Настроить GitHub-процесс организации](https://github.com/tutor-flow-org/.github/issues/2)\n\n## Результат\n\nВ организации настроены защищённая интеграция в dev, Project задач и проверки контрактов.\n\n- Добавлены формы и общая проверка Issues, PR, связей, веток и коммитов; предусмотрен маршрут Dependabot.\n- Закреплены Actions по SHA, анализ безопасности, обновления зависимостей и диагностика ошибок CI.\n- Настроены dev, Project, нативные связи задач и защиты интеграционных веток.\n\n## Проверки\n\n- [x] Критерии задач проверены.\n- [x] Авторское ревью проведено.",
+  "state": "closed",
+  "draft": false,
+  "created_at": "2026-11-25T07:23:22Z",
+  "updated_at": "2026-11-25T07:29:41Z",
+  "closed_at": "2026-11-25T07:29:39Z",
+  "merged_at": "2026-11-25T07:29:38Z",
+  "merge_commit_sha": "b882fa614dffce234fcd3a458086aebcf200e4a7",
+  "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/13",
+  "author": "qubeyond",
+  "base": {
+    "ref": "dev",
+    "sha": "66c458ea71404fbcb936d7fa4f9aeca51953ed1c"
+  },
+  "head": {
+    "ref": "configure/tooling/issue-12",
+    "sha": "5977c56dfb015d337472bed9cc29c067c422f636"
+  },
+  "files": [
+    {
+      "filename": ".github/ISSUE_TEMPLATE/implementation.yml",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 5
+    },
+    {
+      "filename": ".github/ISSUE_TEMPLATE/task.yml",
+      "status": "added",
+      "additions": 23,
+      "deletions": 0
+    },
+    {
+      "filename": ".github/ISSUE_TEMPLATE/use-case.yml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": ".github/README.md",
+      "status": "added",
+      "additions": 25,
+      "deletions": 0
+    },
+    {
+      "filename": ".github/dependabot.yml",
+      "status": "added",
+      "additions": 35,
+      "deletions": 0
+    },
+    {
+      "filename": ".github/workflows/ci.yml",
+      "status": "modified",
+      "additions": 45,
+      "deletions": 15
+    },
+    {
+      "filename": ".github/workflows/codeql.yml",
+      "status": "added",
+      "additions": 32,
+      "deletions": 0
+    },
+    {
+      "filename": ".github/workflows/contracts.yml",
+      "status": "added",
+      "additions": 35,
+      "deletions": 0
+    },
+    {
+      "filename": "scripts/check.py",
+      "status": "modified",
+      "additions": 301,
+      "deletions": 1
+    },
+    {
+      "filename": "scripts/checks.json",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 3
+    },
+    {
+      "filename": "scripts/dev.sh",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 1
+    },
+    {
+      "filename": "scripts/render-github.py",
+      "status": "modified",
+      "additions": 68,
+      "deletions": 13
+    },
+    {
+      "filename": "scripts/test_checks.py",
+      "status": "modified",
+      "additions": 161,
+      "deletions": 2
+    },
+    {
+      "filename": "tests/e2e/playwright.config.ts",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 1
+    }
+  ],
+  "conversation": [
+    {
+      "body": "You are seeing this message because GitHub Code Scanning has recently been set up for this repository, or this pull request contains the workflow file for the Code Scanning tool.\n\n### What Enabling Code Scanning Means:\n\n- The 'Security' tab will display more code scanning analysis results (e.g., for the default branch).\n- Depending on your configuration and choice of analysis tool, future pull requests will be annotated with code scanning analysis results.\n- You will be able to see the analysis results for the pull request's branch on this [overview](/tutor-flow-org/tutorflow/security/code-scanning?query=pr%3A13+is%3Aopen) once the scans have completed and the checks have passed.\n\nFor more information about GitHub Code Scanning, check out [the documentation](https://docs.github.com/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning).\n",
+      "created_at": "2026-11-25T07:24:07Z",
+      "updated_at": "2026-11-25T07:24:07Z",
+      "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/13#issuecomment-7155818875",
+      "author": "github-advanced-security[bot]"
+    }
+  ],
+  "reviews": [
+    {
+      "body": "Авторское ревью агента: проверены контракты, права workflow, изоляция кода PR от токена записи, маршрут Dependabot, гонка изменения head и диагностика CI. Локальный полный прогон пройден; адресные регрессии после исправлений — 42 теста. Независимое ревью другим исполнителем не проводилось. Окончательное слияние — после CI текущего head.",
+      "submitted_at": "2026-11-25T07:25:59Z",
+      "state": "COMMENTED",
+      "commit_id": "5977c56dfb015d337472bed9cc29c067c422f636",
+      "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/13#pullrequestreview-6053433701",
+      "author": "qubeyond"
+    }
+  ],
+  "review_comments": [],
+  "commits": [
+    {
+      "sha": "be7d2ac254f9fda674e99e9643e1a3c8d1d703f9",
+      "message": "configure(tooling): проверка контрактов Issues и PR (Issue #12)",
+      "author": "qubeyond",
+      "date": "2026-11-25T07:21:59Z"
+    },
+    {
+      "sha": "0b3c7bd772e2af67d77a52be6f35d464100eae86",
+      "message": "configure(repo): анализ безопасности и диагностика CI (Issue #12)",
+      "author": "qubeyond",
+      "date": "2026-11-25T07:22:18Z"
+    },
+    {
+      "sha": "8fa39d3ea476bb2d268aefc29f147486d1a62243",
+      "message": "document(repo): процесс задач и защищённого слияния (Issue #12)",
+      "author": "qubeyond",
+      "date": "2026-11-25T07:22:18Z"
+    },
+    {
+      "sha": "5977c56dfb015d337472bed9cc29c067c422f636",
+      "message": "fix(tooling): защита от устаревшей проверки и повторный аудит PR (Issue #12)",
+      "author": "qubeyond",
+      "date": "2026-11-25T07:25:53Z"
+    }
+  ],
+  "destination_repositories": [
+    ".github",
+    "agents",
+    "ops"
+  ],
+  "migration_resolution": {
+    "note": "Включён в перенесённую историю.",
+    "continuation": ""
+  }
+}

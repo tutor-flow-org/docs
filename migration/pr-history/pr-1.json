@@ -1,0 +1,923 @@
+{
+  "number": 1,
+  "title": "Аккаунты, кабинеты и приглашения в TutorFlow",
+  "body": "## Что изменилось\n\n- FastAPI и браузерный интерфейс реализуют регистрацию и подтверждение контактов, вход и восстановление, профиль, кабинеты преподавателя, ученика и родителя.\n- Карточки учеников и приглашения поддерживают выдачу, принятие и отзыв доступа. При проверке прав учитываются актор и состояние связи.\n- HTTP API возвращает Problem Details со стабильными машинными кодами и идентификатором запроса. OpenAPI описывает ошибки и заголовки по операциям. Фронтенд обрабатывает эти ошибки и сбои прокси.\n- Compose запускает PostgreSQL, миграции, API и Caddy. В dev доступна тестовая доставка, в production предусмотрены SMTP, SMSC и HTTPS.\n- Проверки запускаются локально на отдельном стеке по workflow проекта. Прежний GitHub Actions workflow удалён.\n\nСценарии и правила описаны в [ADR](docs/adr/README.md) и [контракте API](docs/api/README.md). Уточнение HTTP-ответов охватывает INF-6/6.1/6.2, IDN-6/7/16/19, INV-10 и ACL-3/6.\n\n## Проверки\n\n- `./scripts/dev.sh check` на чистом снимке `570a53b` прошёл полностью. Зелёные 60 тестов backend, 3 сценария Chromium, Ruff, Pyright, проверка типов и сборка фронтенда.\n- Проверены PostgreSQL, Compose dev/prod, конфигурация Caddy, HTTP healthcheck и отсутствие Mailpit в prod. `git diff --check` относительно `origin/dev` прошёл.\n- Браузерные сценарии покрывают приглашения и обработку ответа прокси. Для тестов email используется Mailpit, для SMS — локальная доставка.\n\n## Передача\n\n- Отказ во входе и отсутствие действующей cookie-сессии теперь возвращают `403`. Машинные коды сохранены. При запуске Compose миграции применяются до старта API. Настройки перечислены в [шаблоне окружения](deploy/prod.env.example).\n- Перед публичным выпуском остаются домен и HTTPS, настройка и проверка живого SMTP/SMSC, резервное копирование с проверкой восстановления и подготовка документов по обработке данных. См. [предрелизный список](docs/pre-release.md).\n- Требуется независимое ревью второго участника согласно [workflow](docs/workflow.md).\n",
+  "state": "closed",
+  "draft": false,
+  "created_at": "2026-11-18T05:03:05Z",
+  "updated_at": "2026-11-23T04:52:31Z",
+  "closed_at": "2026-11-18T05:06:44Z",
+  "merged_at": "2026-11-18T05:06:44Z",
+  "merge_commit_sha": "325b064d663a177eacb023d531f44277298f7c09",
+  "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/1",
+  "author": "qubeyond",
+  "base": {
+    "ref": "dev",
+    "sha": "707a051e79d8fc803150a4232428bf12266fce30"
+  },
+  "head": {
+    "ref": "feat/account-invitations",
+    "sha": "570a53bc0c25045f9a3e1263daefdd4a0d20165f"
+  },
+  "files": [
+    {
+      "filename": ".agents/AGENTS.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": ".agents/README.md",
+      "status": "modified",
+      "additions": 9,
+      "deletions": 2
+    },
+    {
+      "filename": ".agents/skills/add-dependency/SKILL.md",
+      "status": "modified",
+      "additions": 14,
+      "deletions": 1
+    },
+    {
+      "filename": ".agents/skills/console-tools/SKILL.md",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 6
+    },
+    {
+      "filename": ".agents/skills/design/SKILL.md",
+      "status": "modified",
+      "additions": 14,
+      "deletions": 2
+    },
+    {
+      "filename": ".agents/skills/docs-update/SKILL.md",
+      "status": "modified",
+      "additions": 16,
+      "deletions": 1
+    },
+    {
+      "filename": ".agents/skills/landing-ops/SKILL.md",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 6
+    },
+    {
+      "filename": ".agents/skills/migration/SKILL.md",
+      "status": "modified",
+      "additions": 13,
+      "deletions": 1
+    },
+    {
+      "filename": ".agents/skills/new-module/SKILL.md",
+      "status": "modified",
+      "additions": 15,
+      "deletions": 1
+    },
+    {
+      "filename": ".agents/skills/release/SKILL.md",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 6
+    },
+    {
+      "filename": ".agents/skills/server-ops/SKILL.md",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 6
+    },
+    {
+      "filename": ".agents/skills/tdd/SKILL.md",
+      "status": "modified",
+      "additions": 17,
+      "deletions": 1
+    },
+    {
+      "filename": ".dockerignore",
+      "status": "added",
+      "additions": 6,
+      "deletions": 0
+    },
+    {
+      "filename": ".github/workflows/ci.yml",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 30
+    },
+    {
+      "filename": ".gitignore",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0
+    },
+    {
+      "filename": "AGENTS.md",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 9
+    },
+    {
+      "filename": "README.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 2
+    },
+    {
+      "filename": "backend/.dockerignore",
+      "status": "added",
+      "additions": 10,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/.python-version",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/AGENTS.md",
+      "status": "modified",
+      "additions": 17,
+      "deletions": 8
+    },
+    {
+      "filename": "backend/Dockerfile",
+      "status": "added",
+      "additions": 11,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/README.md",
+      "status": "modified",
+      "additions": 25,
+      "deletions": 4
+    },
+    {
+      "filename": "backend/alembic.ini",
+      "status": "added",
+      "additions": 4,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/api_v1.py",
+      "status": "added",
+      "additions": 13,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/composition.py",
+      "status": "added",
+      "additions": 138,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/config.py",
+      "status": "added",
+      "additions": 89,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/main.py",
+      "status": "added",
+      "additions": 73,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/maintenance.py",
+      "status": "added",
+      "additions": 96,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/README.md",
+      "status": "added",
+      "additions": 5,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/health/router.py",
+      "status": "added",
+      "additions": 8,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/identity/README.md",
+      "status": "added",
+      "additions": 5,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/identity/application/identity.py",
+      "status": "added",
+      "additions": 240,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/identity/application/ports.py",
+      "status": "added",
+      "additions": 51,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/identity/domain/accounts.py",
+      "status": "added",
+      "additions": 61,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/identity/infrastructure/delivery.py",
+      "status": "added",
+      "additions": 127,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/identity/infrastructure/models.py",
+      "status": "added",
+      "additions": 72,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/identity/infrastructure/passwords.py",
+      "status": "added",
+      "additions": 26,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/identity/infrastructure/repository.py",
+      "status": "added",
+      "additions": 226,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/identity/presentation/router.py",
+      "status": "added",
+      "additions": 412,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/identity/presentation/schemas.py",
+      "status": "added",
+      "additions": 146,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/students/README.md",
+      "status": "added",
+      "additions": 5,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/students/application/ports.py",
+      "status": "added",
+      "additions": 43,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/students/application/students.py",
+      "status": "added",
+      "additions": 367,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/students/domain/errors.py",
+      "status": "added",
+      "additions": 9,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/students/domain/student.py",
+      "status": "added",
+      "additions": 82,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/students/infrastructure/persistence/models.py",
+      "status": "added",
+      "additions": 100,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/students/infrastructure/persistence/repositories.py",
+      "status": "added",
+      "additions": 184,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/students/presentation/api/router.py",
+      "status": "added",
+      "additions": 380,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/students/presentation/api/schemas.py",
+      "status": "added",
+      "additions": 116,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/persistence.py",
+      "status": "added",
+      "additions": 8,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/shared/README.md",
+      "status": "added",
+      "additions": 10,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/shared/application/contracts/__init__.py",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/shared/application/contracts/accounts.py",
+      "status": "added",
+      "additions": 24,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/shared/application/contracts/student_cards.py",
+      "status": "added",
+      "additions": 16,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/shared/application/ports/clock.py",
+      "status": "added",
+      "additions": 5,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/shared/application/security.py",
+      "status": "added",
+      "additions": 19,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/shared/domain/errors.py",
+      "status": "added",
+      "additions": 34,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/shared/infrastructure/db/base.py",
+      "status": "added",
+      "additions": 11,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/shared/infrastructure/db/engine.py",
+      "status": "added",
+      "additions": 12,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/shared/infrastructure/db/unit_of_work.py",
+      "status": "added",
+      "additions": 18,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/shared/infrastructure/rate_limit.py",
+      "status": "added",
+      "additions": 53,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/shared/presentation/api/auth.py",
+      "status": "added",
+      "additions": 20,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/shared/presentation/api/errors.py",
+      "status": "added",
+      "additions": 304,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/shared/presentation/api/middleware.py",
+      "status": "added",
+      "additions": 85,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/shared/presentation/api/pagination.py",
+      "status": "added",
+      "additions": 44,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/shared/presentation/api/schemas.py",
+      "status": "added",
+      "additions": 31,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/migrations/env.py",
+      "status": "added",
+      "additions": 23,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/migrations/script.py.mako",
+      "status": "added",
+      "additions": 28,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/migrations/versions/0001_account_and_invitation_tables.py",
+      "status": "added",
+      "additions": 274,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/pyproject.toml",
+      "status": "added",
+      "additions": 39,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/scripts/check.sh",
+      "status": "added",
+      "additions": 15,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/tests/test_account_api.py",
+      "status": "added",
+      "additions": 814,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/tests/test_architecture.py",
+      "status": "added",
+      "additions": 107,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/tests/test_cli.py",
+      "status": "added",
+      "additions": 53,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/tests/test_config.py",
+      "status": "added",
+      "additions": 38,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/tests/test_delivery.py",
+      "status": "added",
+      "additions": 49,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/tests/test_http_errors.py",
+      "status": "added",
+      "additions": 146,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/tests/test_invitation_status.py",
+      "status": "added",
+      "additions": 32,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/tests/test_openapi.py",
+      "status": "added",
+      "additions": 36,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/tests/test_privacy.py",
+      "status": "added",
+      "additions": 45,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/uv.lock",
+      "status": "added",
+      "additions": 969,
+      "deletions": 0
+    },
+    {
+      "filename": "deploy/AGENTS.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2
+    },
+    {
+      "filename": "deploy/Caddyfile",
+      "status": "added",
+      "additions": 36,
+      "deletions": 0
+    },
+    {
+      "filename": "deploy/README.md",
+      "status": "modified",
+      "additions": 34,
+      "deletions": 4
+    },
+    {
+      "filename": "deploy/compose.check.yaml",
+      "status": "added",
+      "additions": 8,
+      "deletions": 0
+    },
+    {
+      "filename": "deploy/compose.dev.yaml",
+      "status": "added",
+      "additions": 53,
+      "deletions": 0
+    },
+    {
+      "filename": "deploy/compose.prod.yaml",
+      "status": "added",
+      "additions": 33,
+      "deletions": 0
+    },
+    {
+      "filename": "deploy/compose.yaml",
+      "status": "added",
+      "additions": 86,
+      "deletions": 0
+    },
+    {
+      "filename": "deploy/prod.env.example",
+      "status": "added",
+      "additions": 16,
+      "deletions": 0
+    },
+    {
+      "filename": "deploy/scripts/check.sh",
+      "status": "added",
+      "additions": 27,
+      "deletions": 0
+    },
+    {
+      "filename": "deploy/scripts/stack.sh",
+      "status": "added",
+      "additions": 103,
+      "deletions": 0
+    },
+    {
+      "filename": "deploy/web.Dockerfile",
+      "status": "added",
+      "additions": 3,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/AGENTS.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": "docs/README.md",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 9
+    },
+    {
+      "filename": "docs/adr/README.md",
+      "status": "added",
+      "additions": 8,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/adr/identity.md",
+      "status": "added",
+      "additions": 36,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/adr/platform.md",
+      "status": "added",
+      "additions": 27,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/adr/privacy.md",
+      "status": "added",
+      "additions": 20,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/adr/students.md",
+      "status": "added",
+      "additions": 66,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/api/README.md",
+      "status": "added",
+      "additions": 36,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/api/identity.md",
+      "status": "added",
+      "additions": 38,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/api/students.md",
+      "status": "added",
+      "additions": 48,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/behavior.md",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 8
+    },
+    {
+      "filename": "docs/decisions.md",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 23
+    },
+    {
+      "filename": "docs/frontend-api.md",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 9
+    },
+    {
+      "filename": "docs/pre-release.md",
+      "status": "added",
+      "additions": 8,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/roadmap.md",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 9
+    },
+    {
+      "filename": "docs/rules/README.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": "docs/rules/logging.md",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 9
+    },
+    {
+      "filename": "docs/rules/security.md",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/skills/README.md",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 13
+    },
+    {
+      "filename": "docs/skills/add-dependency.md",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 12
+    },
+    {
+      "filename": "docs/skills/console-tools.md",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 9
+    },
+    {
+      "filename": "docs/skills/design.md",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 11
+    },
+    {
+      "filename": "docs/skills/docs-update.md",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 15
+    },
+    {
+      "filename": "docs/skills/landing-ops.md",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 7
+    },
+    {
+      "filename": "docs/skills/migration.md",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 11
+    },
+    {
+      "filename": "docs/skills/new-module.md",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 13
+    },
+    {
+      "filename": "docs/skills/release.md",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 12
+    },
+    {
+      "filename": "docs/skills/server-ops.md",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 7
+    },
+    {
+      "filename": "docs/skills/tdd.md",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 15
+    },
+    {
+      "filename": "docs/spec.md",
+      "status": "modified",
+      "additions": 148,
+      "deletions": 8
+    },
+    {
+      "filename": "docs/stages.md",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 22
+    },
+    {
+      "filename": "docs/tasks/README.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 7
+    },
+    {
+      "filename": "docs/tasks/http-contract.md",
+      "status": "added",
+      "additions": 3,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/tasks/identity-delivery.md",
+      "status": "added",
+      "additions": 7,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/workflow.md",
+      "status": "modified",
+      "additions": 15,
+      "deletions": 16
+    },
+    {
+      "filename": "frontend/AGENTS.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2
+    },
+    {
+      "filename": "frontend/README.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 4
+    },
+    {
+      "filename": "frontend/package-lock.json",
+      "status": "added",
+      "additions": 76,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/package.json",
+      "status": "added",
+      "additions": 15,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/playwright.config.mjs",
+      "status": "added",
+      "additions": 8,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/assets/app.css",
+      "status": "added",
+      "additions": 103,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/index.html",
+      "status": "added",
+      "additions": 14,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/scripts/build.mjs",
+      "status": "added",
+      "additions": 5,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/scripts/check.sh",
+      "status": "added",
+      "additions": 13,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/api.ts",
+      "status": "added",
+      "additions": 49,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/app.ts",
+      "status": "added",
+      "additions": 507,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/tests/invitations.spec.mjs",
+      "status": "added",
+      "additions": 217,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/tsconfig.json",
+      "status": "added",
+      "additions": 8,
+      "deletions": 0
+    },
+    {
+      "filename": "ruff.toml",
+      "status": "added",
+      "additions": 5,
+      "deletions": 0
+    },
+    {
+      "filename": "scripts/AGENTS.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": "scripts/README.md",
+      "status": "modified",
+      "additions": 14,
+      "deletions": 9
+    },
+    {
+      "filename": "scripts/check.py",
+      "status": "modified",
+      "additions": 19,
+      "deletions": 6
+    },
+    {
+      "filename": "scripts/dev.sh",
+      "status": "modified",
+      "additions": 37,
+      "deletions": 1
+    }
+  ],
+  "conversation": [],
+  "reviews": [],
+  "review_comments": [],
+  "commits": [
+    {
+      "sha": "aed91c14016ae5c0f757d7269cb7f1af6b949e7e",
+      "message": "feat(repo): реализованы аккаунты, приглашения и кабинеты\n\nДобавлены браузерные сценарии, рабочий стек с локальными проверками и порт доступа к карточкам для соседних модулей. Код, тесты, договор API и инструкции поставляются вместе.",
+      "author": "qubeyond",
+      "date": "2026-11-18T04:44:23Z"
+    },
+    {
+      "sha": "570a53bc0c25045f9a3e1263daefdd4a0d20165f",
+      "message": "fix(api): согласованы ошибки и HTTP-ответы",
+      "author": "qubeyond",
+      "date": "2026-11-18T04:56:56Z"
+    }
+  ],
+  "destination_repositories": [
+    ".github",
+    "agents",
+    "backend",
+    "docs",
+    "frontend",
+    "ops"
+  ],
+  "migration_resolution": {
+    "note": "Включён в перенесённую историю.",
+    "continuation": ""
+  }
+}

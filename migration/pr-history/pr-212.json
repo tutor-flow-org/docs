@@ -1,0 +1,48 @@
+{
+  "number": 212,
+  "title": "build(deps-dev): bump minimatch from 11.0.9 to 11.0.10 in /frontend",
+  "body": "Bumps [minimatch](https://github.com/isaacs/minimatch) from 11.0.9 to 11.0.10.\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/isaacs/minimatch/commit/07a8e3dd983528cea7f9d7b47757f0e0edd17bc6\"><code>07a8e3d</code></a> 11.0.10</li>\n<li><a href=\"https://github.com/isaacs/minimatch/commit/1c1198638b1df8fa0d688b55380bbfbe59fee908\"><code>1c11986</code></a> cache: copy options to an object with no prototype</li>\n<li><a href=\"https://github.com/isaacs/minimatch/commit/fbeb54c948d2e22f9e7d174aa8efe878dac54c68\"><code>fbeb54c</code></a> update security info so it is even more clear</li>\n<li><a href=\"https://github.com/isaacs/minimatch/commit/4a37d7533b1d7f9b300438f1f85ce79cdf0ba191\"><code>4a37d75</code></a> update ubqtest to 1.0.0</li>\n<li><a href=\"https://github.com/isaacs/minimatch/commit/ae3aafac1e566c2900331a07894eb21bd8d543e8\"><code>ae3aafa</code></a> make tests quieter</li>\n<li><a href=\"https://github.com/isaacs/minimatch/commit/f2f94aaa38abf96155b324af8d5417436d6547d3\"><code>f2f94aa</code></a> update ubqtest to 0.0.30</li>\n<li><a href=\"https://github.com/isaacs/minimatch/commit/9babefa97bb8cbdb8b749c4e93a3f7d196df57c8\"><code>9babefa</code></a> test: move from tap to ubqtest</li>\n<li>See full diff in <a href=\"https://github.com/isaacs/minimatch/compare/v11.0.9...v11.0.10\">compare view</a></li>\n</ul>\n</details>\n<br />\n\n\n[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=minimatch&package-manager=npm_and_yarn&previous-version=11.0.9&new-version=11.0.10)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)\n\nDependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.\n\n[//]: # (dependabot-automerge-start)\n[//]: # (dependabot-automerge-end)\n\n---\n\n<details>\n<summary>Dependabot commands and options</summary>\n<br />\n\nYou can trigger Dependabot actions by commenting on this PR:\n- `@dependabot rebase` will rebase this PR\n- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it\n- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency\n- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)\n- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)\n- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)\nYou can disable automated security fix PRs for this repo from the [Security Alerts page](https://github.com/tutor-flow-org/tutorflow/network/alerts).\n\n</details>",
+  "state": "open",
+  "draft": false,
+  "created_at": "2026-12-07T06:51:33Z",
+  "updated_at": "2026-12-07T06:51:34Z",
+  "closed_at": null,
+  "merged_at": null,
+  "merge_commit_sha": "4f47079babf78b24226c0afc54f1f0c83200038e",
+  "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/212",
+  "author": "dependabot[bot]",
+  "base": {
+    "ref": "dev",
+    "sha": "d7e83edd2c952279cd92ddfde831b259056f501b"
+  },
+  "head": {
+    "ref": "dependabot/npm_and_yarn/frontend/minimatch-11.0.10",
+    "sha": "5cc85b7a6b6c289be30540e0aa5ce39da9d2689a"
+  },
+  "files": [
+    {
+      "filename": "frontend/package-lock.json",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 3
+    }
+  ],
+  "conversation": [],
+  "reviews": [],
+  "review_comments": [],
+  "commits": [
+    {
+      "sha": "5cc85b7a6b6c289be30540e0aa5ce39da9d2689a",
+      "message": "build(deps-dev): bump minimatch from 11.0.9 to 11.0.10 in /frontend\n\nBumps [minimatch](https://github.com/isaacs/minimatch) from 11.0.9 to 11.0.10.\n- [Release notes](https://github.com/isaacs/minimatch/releases)\n- [Changelog](https://github.com/isaacs/minimatch/blob/main/changelog.md)\n- [Commits](https://github.com/isaacs/minimatch/compare/v11.0.9...v11.0.10)\n\n---\nupdated-dependencies:\n- dependency-name: minimatch\n  dependency-version: 11.0.10\n  dependency-type: indirect\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+      "author": "dependabot[bot]",
+      "date": "2026-12-07T06:51:31Z"
+    }
+  ],
+  "destination_repositories": [
+    "frontend"
+  ],
+  "migration_resolution": {
+    "note": "Замещён обновлением frontend: вложенный путь typescript-eslint изменён; используемый minimatch 11.0.10 присутствует в новом lockfile. Отдельный дублирующий PR не создан.",
+    "continuation": "https://github.com/tutor-flow-org/frontend/pull/2"
+  }
+}

@@ -1,0 +1,565 @@
+{
+  "number": 208,
+  "title": "Дизайн-система кабинетов: навигация, типографика и состояния",
+  "body": "## Задача\n\nCloses https://github.com/tutor-flow-org/tutorflow/issues/192\n\n## Результат\n\nРабочие кабинеты сохраняют исходную композицию вместо отдельных упрощённых экранов, а существующие API и формы остаются подключёнными.\n\n- Главная преподавателя использует исходные показатели, карточки занятий, блок внимания и график недели; данные поступают через существующий API расписания.\n- Кабинеты ученика и взрослого используют прежние шапку и боковую панель. Приветственная страница, карточки и иллюстрации ученика переиспользуются из исходного интерфейса.\n- Рабочий список учеников возвращён в прежний журнал; неподключённые финансовые и учебные показатели показаны прочерками.\n- Дополнительные формы расписания, записи, подключений, тестов и выданных работ размещены внутри «Подробнее» и монтируются по запросу; маршруты и серверные обработчики сохранены.\n- Сохранены прежние визуальные блоки материалов, прогресса, тренажёра и финансов с явным состоянием недоступности неподключённых сценариев.\n- Локальный dev:preview открывает те же рабочие экраны с изолированными HTTP-фикстурами. Обычный запуск и сборка используют настоящий API; лендинг сохранён.\n\n## Проверки\n\n- [ ] Критерии задач проверены.\n- [x] Авторское ревью проведено.\n- [ ] Визуальная приёмка владельцем восстановленных кабинетов.\n- [ ] Настоящие сессии, роли, формы и ошибки API на стеке с backend.\n",
+  "state": "open",
+  "draft": true,
+  "created_at": "2026-12-05T05:33:42Z",
+  "updated_at": "2026-12-06T16:25:38Z",
+  "closed_at": null,
+  "merged_at": null,
+  "merge_commit_sha": "91fba57e49284e355efcbbc3864cdba74bf0b887",
+  "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/208",
+  "author": "montclere",
+  "base": {
+    "ref": "dev",
+    "sha": "d7e83edd2c952279cd92ddfde831b259056f501b"
+  },
+  "head": {
+    "ref": "add/frontend/issue-192",
+    "sha": "52c69b9938e2fe0699435e45b02b8bbecb7411d2"
+  },
+  "files": [
+    {
+      "filename": "frontend/README.md",
+      "status": "modified",
+      "additions": 42,
+      "deletions": 2
+    },
+    {
+      "filename": "frontend/package.json",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/CabinetApp.tsx",
+      "status": "modified",
+      "additions": 11,
+      "deletions": 5
+    },
+    {
+      "filename": "frontend/src/cabinet/layout/CabinetShell.tsx",
+      "status": "modified",
+      "additions": 33,
+      "deletions": 39
+    },
+    {
+      "filename": "frontend/src/cabinet/layout/NavigationPanel.tsx",
+      "status": "added",
+      "additions": 32,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/layout/Sidebar.tsx",
+      "status": "modified",
+      "additions": 28,
+      "deletions": 19
+    },
+    {
+      "filename": "frontend/src/cabinet/layout/Topbar.tsx",
+      "status": "modified",
+      "additions": 41,
+      "deletions": 70
+    },
+    {
+      "filename": "frontend/src/cabinet/layout/layout.module.css",
+      "status": "modified",
+      "additions": 70,
+      "deletions": 21
+    },
+    {
+      "filename": "frontend/src/cabinet/layout/roleOfPath.ts",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 1
+    },
+    {
+      "filename": "frontend/src/cabinet/model/overviewPresentation.test.ts",
+      "status": "added",
+      "additions": 27,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/overviewPresentation.ts",
+      "status": "added",
+      "additions": 50,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/students.ts",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/ProgressPage.tsx",
+      "status": "modified",
+      "additions": 11,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/StudentHomePage.tsx",
+      "status": "modified",
+      "additions": 64,
+      "deletions": 6
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/TrainerPage.tsx",
+      "status": "modified",
+      "additions": 47,
+      "deletions": 36
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/WorkingSectionPlaceholder.tsx",
+      "status": "added",
+      "additions": 58,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/finance/MoneyTiles.tsx",
+      "status": "modified",
+      "additions": 9,
+      "deletions": 9
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/learn/MaterialsPage.tsx",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/overview/AttentionCard.tsx",
+      "status": "modified",
+      "additions": 11,
+      "deletions": 1
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/overview/LiveOverviewPage.tsx",
+      "status": "modified",
+      "additions": 74,
+      "deletions": 185
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/overview/OverviewHighlights.tsx",
+      "status": "modified",
+      "additions": 12,
+      "deletions": 8
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/overview/OverviewPage.tsx",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 1
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/overview/TodayCard.tsx",
+      "status": "modified",
+      "additions": 39,
+      "deletions": 7
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/overview/WeekCard.tsx",
+      "status": "modified",
+      "additions": 14,
+      "deletions": 4
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/schedule/live/LiveSchedulePage.tsx",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 4
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/StudentsJournal.tsx",
+      "status": "modified",
+      "additions": 34,
+      "deletions": 11
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/live/LiveStudentsPage.tsx",
+      "status": "modified",
+      "additions": 77,
+      "deletions": 19
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/LiveAssignmentsPage.tsx",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 32
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/LiveTestsPage.tsx",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/LiveWorksPage.tsx",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/TasksFrame.tsx",
+      "status": "added",
+      "additions": 36,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/trainer/trainer.module.css",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 3
+    },
+    {
+      "filename": "frontend/src/cabinet/session/SessionContext.ts",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/session/SessionGate.tsx",
+      "status": "modified",
+      "additions": 17,
+      "deletions": 10
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/Button.test.ts",
+      "status": "added",
+      "additions": 24,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/Button.tsx",
+      "status": "modified",
+      "additions": 24,
+      "deletions": 3
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/DataTable.tsx",
+      "status": "modified",
+      "additions": 56,
+      "deletions": 13
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/StatusPanel.module.css",
+      "status": "added",
+      "additions": 61,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/StatusPanel.test.ts",
+      "status": "added",
+      "additions": 36,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/StatusPanel.tsx",
+      "status": "added",
+      "additions": 33,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/Tabs.tsx",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 1
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/ui.module.css",
+      "status": "modified",
+      "additions": 31,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/config/env.ts",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 1
+    },
+    {
+      "filename": "frontend/src/landing/LandingPage.tsx",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 2
+    },
+    {
+      "filename": "frontend/src/learner/LearnerApp.tsx",
+      "status": "modified",
+      "additions": 44,
+      "deletions": 2
+    },
+    {
+      "filename": "frontend/src/learner/LearnerFrame.tsx",
+      "status": "modified",
+      "additions": 26,
+      "deletions": 32
+    },
+    {
+      "filename": "frontend/src/learner/LearnerSectionPage.tsx",
+      "status": "added",
+      "additions": 64,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/learner/MyCardsPage.tsx",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 1
+    },
+    {
+      "filename": "frontend/src/learner/StudentAssignmentsPage.tsx",
+      "status": "added",
+      "additions": 93,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/learner/StudentCabinetPage.tsx",
+      "status": "added",
+      "additions": 136,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/main.tsx",
+      "status": "modified",
+      "additions": 20,
+      "deletions": 3
+    },
+    {
+      "filename": "frontend/src/preview/PreviewTools.tsx",
+      "status": "added",
+      "additions": 134,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/preview/preview.css",
+      "status": "added",
+      "additions": 48,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/cabinet/CabinetDetails.tsx",
+      "status": "added",
+      "additions": 21,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/cabinet/CabinetSurface.tsx",
+      "status": "added",
+      "additions": 11,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/cabinet/CabinetSwitcher.tsx",
+      "status": "added",
+      "additions": 78,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/cabinet/cabinet-theme.module.css",
+      "status": "added",
+      "additions": 65,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/cabinet/contrast.test.ts",
+      "status": "added",
+      "additions": 36,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/cabinet/navigation.test.ts",
+      "status": "added",
+      "additions": 31,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/cabinet/navigation.ts",
+      "status": "added",
+      "additions": 29,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/cabinet/useCabinetMenu.ts",
+      "status": "added",
+      "additions": 32,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/tests/cabinet-design-system.spec.mjs",
+      "status": "added",
+      "additions": 85,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/vite.config.ts",
+      "status": "modified",
+      "additions": 34,
+      "deletions": 23
+    },
+    {
+      "filename": "frontend/vite/cabinet-preview/plugin.test.ts",
+      "status": "added",
+      "additions": 90,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/vite/cabinet-preview/plugin.ts",
+      "status": "added",
+      "additions": 122,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/vite/cabinet-preview/session.test.ts",
+      "status": "added",
+      "additions": 99,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/vite/cabinet-preview/session.ts",
+      "status": "added",
+      "additions": 471,
+      "deletions": 0
+    },
+    {
+      "filename": "tests/e2e/cabinet-preview.config.ts",
+      "status": "added",
+      "additions": 10,
+      "deletions": 0
+    },
+    {
+      "filename": "tests/e2e/cabinet-preview.spec.ts",
+      "status": "added",
+      "additions": 87,
+      "deletions": 0
+    },
+    {
+      "filename": "tests/e2e/package.json",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1
+    },
+    {
+      "filename": "tests/e2e/participant-booking.spec.ts",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 0
+    },
+    {
+      "filename": "tests/e2e/playwright.config.ts",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0
+    },
+    {
+      "filename": "tests/e2e/teacher-workspace.spec.ts",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 1
+    },
+    {
+      "filename": "tests/e2e/teaching-materials.spec.ts",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "tests/rule-map.json",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 2
+    }
+  ],
+  "conversation": [],
+  "reviews": [],
+  "review_comments": [],
+  "commits": [
+    {
+      "sha": "c45f137de2afe4d634e0ced9c4c2a42030511f56",
+      "message": "add(frontend): общая дизайн-система и навигация кабинетов (Issue #192)",
+      "author": "montclere",
+      "date": "2026-12-04T19:13:53Z"
+    },
+    {
+      "sha": "c1b2a6ec6f75b22a6c7600a304662ecff112a99e",
+      "message": "test(frontend): сценарии проверки и передача дизайн-системы (Issue #192)",
+      "author": "montclere",
+      "date": "2026-12-04T19:15:39Z"
+    },
+    {
+      "sha": "5c131251c0cbeccdc6f3c3336a5495d940752709",
+      "message": "change(frontend): интеграция дизайн-системы с редизайном (Issue #192)",
+      "author": "montclere",
+      "date": "2026-12-05T05:31:16Z"
+    },
+    {
+      "sha": "47389e2d592ad6e6ec0d83be68e83c8c04c93fee",
+      "message": "fix(frontend): возврат прежнего оформления кабинетов (Issue #192)",
+      "author": "montclere",
+      "date": "2026-12-05T06:43:18Z"
+    },
+    {
+      "sha": "e4ab7b72e2d40287b2b1d570e526bebdcfbbca19",
+      "message": "add(frontend): просмотр рабочих кабинетов без backend (Issue #192)",
+      "author": "montclere",
+      "date": "2026-12-06T08:07:18Z"
+    },
+    {
+      "sha": "70a76558c5b506c54437519cbb5b387c9e73d4fc",
+      "message": "fix(frontend): сохранение полей профиля в просмотре (Issue #192)",
+      "author": "montclere",
+      "date": "2026-12-06T08:09:42Z"
+    },
+    {
+      "sha": "dd8141c093e2bb1c113ad72d8b12ff71b0238236",
+      "message": "fix(frontend): доступный выбор состояния просмотра (Issue #192)",
+      "author": "montclere",
+      "date": "2026-12-06T08:17:24Z"
+    },
+    {
+      "sha": "3fec60a4487b1c42a13dedf4eff499e9cc5455f6",
+      "message": "fix(frontend): сохранение цены занятия в просмотре (Issue #192)",
+      "author": "montclere",
+      "date": "2026-12-06T08:19:14Z"
+    },
+    {
+      "sha": "f06958869b97519b63584dfc857c27741b8f7a0d",
+      "message": "fix(frontend): исходные кабинеты поверх рабочего API (Issue #192)",
+      "author": "montclere",
+      "date": "2026-12-06T16:14:12Z"
+    },
+    {
+      "sha": "fbcf65a077160a53b6e6b7cd587e10bae667020d",
+      "message": "fix(frontend): данные взрослого в общей оболочке кабинета (Issue #192)",
+      "author": "montclere",
+      "date": "2026-12-06T16:16:03Z"
+    },
+    {
+      "sha": "72900ff5958c5720d82611ed7deda36fbb157003",
+      "message": "fix(frontend): разделение роли кабинета и атрибутов доступности (Issue #192)",
+      "author": "montclere",
+      "date": "2026-12-06T16:17:12Z"
+    },
+    {
+      "sha": "bba5db212c6141fe52fcac21f61dafcd86c6940f",
+      "message": "test(frontend): повторное открытие записи после обновления (Issue #192)",
+      "author": "montclere",
+      "date": "2026-12-06T16:23:47Z"
+    },
+    {
+      "sha": "52c69b9938e2fe0699435e45b02b8bbecb7411d2",
+      "message": "fix(frontend): исключение демонстрационного счётчика из рабочего меню (Issue #192)",
+      "author": "montclere",
+      "date": "2026-12-06T16:25:34Z"
+    }
+  ],
+  "destination_repositories": [
+    "frontend",
+    "ops"
+  ],
+  "migration_resolution": {
+    "note": "Продолжение работы в двух черновиках; исходные коммиты и сценарии сохранены.",
+    "continuation": "https://github.com/tutor-flow-org/frontend/pull/3 · https://github.com/tutor-flow-org/ops/pull/4"
+  }
+}

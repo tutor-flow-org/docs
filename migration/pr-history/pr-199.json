@@ -1,0 +1,189 @@
+{
+  "number": 199,
+  "title": "UC-012: Преподаватель составляет интерактивный тест",
+  "body": "## Задача\n\n[Issue #157 — UC-012: Преподаватель составляет интерактивный тест](https://github.com/tutor-flow-org/tutorflow/issues/157)\n\nCloses #157\n\n## Результат\n\nAPI конструктора интерактивных тестов: карточки четырёх типов, черновики и готовность, снимки карточек, баллы, приватные заметки, копирование и проверка прав.\n\n## Проверки\n\n- [x] Критерии задач проверены.\n- [x] Сквозной сценарий проверен.\n- [x] Авторское ревью проведено.\n- [x] API и миграция проверены.",
+  "state": "closed",
+  "draft": false,
+  "created_at": "2026-11-29T19:11:52Z",
+  "updated_at": "2026-11-29T19:12:57Z",
+  "closed_at": "2026-11-29T19:12:53Z",
+  "merged_at": null,
+  "merge_commit_sha": "b72c0153a43d9c5530611e6b339d15ebf7e7cbb8",
+  "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/199",
+  "author": "qubeyond",
+  "base": {
+    "ref": "dev",
+    "sha": "8d5b4a3a18859354eb79340785ad5a19eb9c3ab8"
+  },
+  "head": {
+    "ref": "action/uc-012",
+    "sha": "21b94290116864a09853b632b9d821c3bc626947"
+  },
+  "files": [
+    {
+      "filename": "backend/app/api_v1.py",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/composition.py",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/config.py",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/dependencies.py",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/main.py",
+      "status": "modified",
+      "additions": 12,
+      "deletions": 2
+    },
+    {
+      "filename": "backend/app/modules/assignments/application/services/tests.py",
+      "status": "added",
+      "additions": 300,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/assignments/application/test_contracts.py",
+      "status": "added",
+      "additions": 61,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/assignments/application/test_ports.py",
+      "status": "added",
+      "additions": 53,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/assignments/domain/tests.py",
+      "status": "added",
+      "additions": 171,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/assignments/infrastructure/persistence/repository.py",
+      "status": "modified",
+      "additions": 12,
+      "deletions": 6
+    },
+    {
+      "filename": "backend/app/modules/assignments/infrastructure/persistence/test_models.py",
+      "status": "added",
+      "additions": 106,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/assignments/infrastructure/persistence/test_repository.py",
+      "status": "added",
+      "additions": 352,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/assignments/infrastructure/persistence/test_unit_of_work.py",
+      "status": "added",
+      "additions": 20,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/assignments/presentation/http/problems.py",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/assignments/presentation/http/test_router.py",
+      "status": "added",
+      "additions": 239,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/assignments/presentation/http/test_schemas.py",
+      "status": "added",
+      "additions": 230,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/persistence.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/shared/presentation/http.py",
+      "status": "modified",
+      "additions": 14,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/app/shared/presentation/problems.py",
+      "status": "modified",
+      "additions": 17,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/migrations/versions/0020_interactive_tests.py",
+      "status": "added",
+      "additions": 98,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/pyproject.toml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/tests/test_interactive_tests.py",
+      "status": "added",
+      "additions": 450,
+      "deletions": 0
+    },
+    {
+      "filename": "tests/rule-map.json",
+      "status": "modified",
+      "additions": 73,
+      "deletions": 1
+    }
+  ],
+  "conversation": [
+    {
+      "body": "Заменяется PR с корректным названием ветки согласно git-policy; код не меняется.",
+      "created_at": "2026-11-29T19:12:52Z",
+      "updated_at": "2026-11-29T19:12:52Z",
+      "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/199#issuecomment-7261100017",
+      "author": "qubeyond"
+    }
+  ],
+  "reviews": [],
+  "review_comments": [],
+  "commits": [
+    {
+      "sha": "21b94290116864a09853b632b9d821c3bc626947",
+      "message": "add(backend): конструктор интерактивных тестов (Issue #166, Issue #167, Issue #168, Issue #169, Issue #170, Issue #171, Issue #172, Issue #173, Issue #174, Issue #175)",
+      "author": "qubeyond",
+      "date": "2026-11-28T20:21:30Z"
+    }
+  ],
+  "destination_repositories": [
+    "backend",
+    "ops"
+  ],
+  "migration_resolution": {
+    "note": "Историческая запись; не слит.",
+    "continuation": ""
+  }
+}

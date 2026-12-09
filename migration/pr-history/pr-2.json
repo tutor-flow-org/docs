@@ -1,0 +1,272 @@
+{
+  "number": 2,
+  "title": "Занятия и расписание TutorFlow",
+  "body": "## Что изменилось\n\n- В кабинетах преподавателя, ученика и родителя появились недельное расписание, карточка урока и общая лента действий. Преподаватель назначает, редактирует и закрывает уроки, отмечает посещаемость и может внести проведённый урок задним числом.\n- Для еженедельных серий все даты видны и резервируют время сразу. Запись конкретного урока создаётся при приближении даты или первом изменении. Редактирование позволяет выбрать один урок или будущую часть серии. Отмена сохраняется в истории, удаление исключает только выбранную дату.\n- Преподаватель подтверждает родительский доступ к существующей карточке ученика. Перенос применяется после согласия второй стороны. Предупреждение семьи о неявке сохраняется отдельно и не меняет расписание само по себе.\n- Правила и договор описаны в [ADR](docs/adr/lessons.md), [API занятий](docs/api/lessons.md), [API карточек](docs/api/students.md) и [критериях приёмки](docs/tasks/lessons-schedule.md).\n\n## Проверки\n\n- На чистом коммите `e1da7aa` прошёл `./scripts/dev.sh check` с 65 тестами backend, 4 сценариями Chromium и проверками Compose/Caddy.\n- Браузерная проверка проходит от назначения серии до согласованного переноса через кабинеты преподавателя, ученика и родителя. Backend отдельно проверяет конкурентное бронирование, права и изменения отдельных дат серии.\n- На отдельной PostgreSQL проверены применение схемы с нуля, переход `0001 → 0002` с существующей карточкой, соответствие метаданных и тестовый откат.\n\n## Передача\n\n- Миграция `0002` добавляет таблицы календаря и заявки родителя. Для отката кода рабочую схему можно сохранить. Удаление добавленных таблиц вместе с данными допустимо только на расходуемой тестовой базе.\n- Уведомления доступны внутри кабинетов. Внешние каналы, домашние задания и оплаты идут отдельными этапами.\n- Перед интеграцией требуется независимое ревью второго участника по [workflow](docs/workflow.md).\n",
+  "state": "closed",
+  "draft": false,
+  "created_at": "2026-11-18T10:32:30Z",
+  "updated_at": "2026-11-23T04:52:31Z",
+  "closed_at": "2026-11-18T10:33:37Z",
+  "merged_at": "2026-11-18T10:33:37Z",
+  "merge_commit_sha": "1e54069157765ac602bdff4e97d032ec67478775",
+  "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/2",
+  "author": "qubeyond",
+  "base": {
+    "ref": "dev",
+    "sha": "325b064d663a177eacb023d531f44277298f7c09"
+  },
+  "head": {
+    "ref": "feat/lessons-schedule",
+    "sha": "e1da7aac1149a9e21e6fa7c75e73c28835ff2e69"
+  },
+  "files": [
+    {
+      "filename": "backend/README.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 3
+    },
+    {
+      "filename": "backend/app/composition.py",
+      "status": "modified",
+      "additions": 21,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/app/config.py",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/maintenance.py",
+      "status": "modified",
+      "additions": 64,
+      "deletions": 2
+    },
+    {
+      "filename": "backend/app/modules/lessons/application/ports.py",
+      "status": "added",
+      "additions": 14,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/lessons/application/schedule.py",
+      "status": "added",
+      "additions": 1105,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/lessons/domain/calendar.py",
+      "status": "added",
+      "additions": 167,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/lessons/infrastructure/repository.py",
+      "status": "added",
+      "additions": 101,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/lessons/presentation/router.py",
+      "status": "added",
+      "additions": 623,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/lessons/presentation/schemas.py",
+      "status": "added",
+      "additions": 172,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/students/application/ports.py",
+      "status": "modified",
+      "additions": 14,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/app/modules/students/application/students.py",
+      "status": "modified",
+      "additions": 217,
+      "deletions": 5
+    },
+    {
+      "filename": "backend/app/modules/students/domain/student.py",
+      "status": "modified",
+      "additions": 18,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/students/infrastructure/persistence/models.py",
+      "status": "modified",
+      "additions": 15,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/students/infrastructure/persistence/repositories.py",
+      "status": "modified",
+      "additions": 57,
+      "deletions": 2
+    },
+    {
+      "filename": "backend/app/modules/students/presentation/api/router.py",
+      "status": "modified",
+      "additions": 91,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/persistence.py",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/app/shared/application/contracts/student_cards.py",
+      "status": "modified",
+      "additions": 38,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/app/shared/domain/errors.py",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/shared/presentation/api/errors.py",
+      "status": "modified",
+      "additions": 50,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/migrations/versions/0002_lesson_calendars.py",
+      "status": "added",
+      "additions": 67,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/tests/test_account_api.py",
+      "status": "modified",
+      "additions": 291,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/tests/test_lessons.py",
+      "status": "added",
+      "additions": 18,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/adr/README.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/adr/lessons.md",
+      "status": "added",
+      "additions": 151,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/adr/students.md",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/api/README.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/api/lessons.md",
+      "status": "added",
+      "additions": 111,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/api/students.md",
+      "status": "modified",
+      "additions": 13,
+      "deletions": 1
+    },
+    {
+      "filename": "docs/spec.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": "docs/stages.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": "docs/tasks/README.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/tasks/lessons-schedule.md",
+      "status": "added",
+      "additions": 45,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/assets/app.css",
+      "status": "modified",
+      "additions": 59,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/api.ts",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 2
+    },
+    {
+      "filename": "frontend/src/app.ts",
+      "status": "modified",
+      "additions": 83,
+      "deletions": 9
+    },
+    {
+      "filename": "frontend/src/schedule.ts",
+      "status": "added",
+      "additions": 495,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/tests/invitations.spec.mjs",
+      "status": "modified",
+      "additions": 71,
+      "deletions": 0
+    }
+  ],
+  "conversation": [],
+  "reviews": [],
+  "review_comments": [],
+  "commits": [
+    {
+      "sha": "e1da7aac1149a9e21e6fa7c75e73c28835ff2e69",
+      "message": "feat(lessons): реализованы занятия и расписание",
+      "author": "qubeyond",
+      "date": "2026-11-18T10:31:04Z"
+    }
+  ],
+  "destination_repositories": [
+    "backend",
+    "docs",
+    "frontend"
+  ],
+  "migration_resolution": {
+    "note": "Включён в перенесённую историю.",
+    "continuation": ""
+  }
+}
