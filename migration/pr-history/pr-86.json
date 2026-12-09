@@ -1,0 +1,466 @@
+{
+  "number": 86,
+  "title": "UC-005: Преподаватель создаёт и согласовывает занятие",
+  "body": "## Задача\n\n[Issue tutor-flow-org/docs#7 — UC-005 — Преподаватель создаёт и согласовывает занятие](https://github.com/tutor-flow-org/docs/issues/7)\n\n## Результат\n\nПреподаватель назначает индивидуальные и групповые занятия через API; участники отвечают через единственного ответственного за расписание.\n\n- Настройки длительности и цены, персональные переопределения и независимый снимок состава, предмета и стоимости занятия.\n- Раздельные представления преподавателя, ученика и взрослого; текущее полномочие, срок ответа, CSRF и повторное согласование при переносе.\n- Идемпотентное создание, проверка версии будущих изменений, история и атомарный откат при сбое.\n- Календарь группы, ограниченные списки и предупреждения о собственных пересечениях без раскрытия других преподавателей.\n- Миграции сохраняют существующие данные; конкурентные назначения, ответы и редактирование проверены на PostgreSQL.\n\n## Проверки\n\n- [x] Критерии задач проверены.\n- [x] Сквозной сценарий проверен.\n- [x] Авторское ревью проведено.",
+  "state": "closed",
+  "draft": false,
+  "created_at": "2026-11-26T13:30:23Z",
+  "updated_at": "2026-11-26T13:34:34Z",
+  "closed_at": "2026-11-26T13:34:31Z",
+  "merged_at": "2026-11-26T13:34:31Z",
+  "merge_commit_sha": "f8aba899380286e9e1d84cbd86468c29bcb53be6",
+  "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/86",
+  "author": "qubeyond",
+  "base": {
+    "ref": "dev",
+    "sha": "1ffd41b95250de92caea7d99718bcf316629212d"
+  },
+  "head": {
+    "ref": "add/uc-005",
+    "sha": "c827965c700f7b2e6a91a0358b3f06023140a49e"
+  },
+  "files": [
+    {
+      "filename": "backend/app/api_v1.py",
+      "status": "modified",
+      "additions": 9,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/composition.py",
+      "status": "modified",
+      "additions": 30,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/dependencies.py",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/integrations/cards.py",
+      "status": "added",
+      "additions": 52,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/integrations/groups.py",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 43
+    },
+    {
+      "filename": "backend/app/integrations/scheduling.py",
+      "status": "added",
+      "additions": 96,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/main.py",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/groups/application/ports.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2
+    },
+    {
+      "filename": "backend/app/modules/groups/infrastructure/persistence/repository.py",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/app/modules/groups/public.py",
+      "status": "modified",
+      "additions": 24,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/application/lesson_contracts.py",
+      "status": "added",
+      "additions": 110,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/application/lesson_ports.py",
+      "status": "added",
+      "additions": 85,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/application/services/lesson_access.py",
+      "status": "added",
+      "additions": 73,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/application/services/lesson_changes.py",
+      "status": "added",
+      "additions": 102,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/application/services/lesson_collection.py",
+      "status": "added",
+      "additions": 22,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/application/services/lesson_creation.py",
+      "status": "added",
+      "additions": 130,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/application/services/lesson_participants.py",
+      "status": "added",
+      "additions": 215,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/application/services/lesson_preferences.py",
+      "status": "added",
+      "additions": 49,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/application/services/lesson_queries.py",
+      "status": "added",
+      "additions": 168,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/application/services/lesson_replies.py",
+      "status": "added",
+      "additions": 63,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/domain/exceptions.py",
+      "status": "added",
+      "additions": 7,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/domain/lessons.py",
+      "status": "added",
+      "additions": 194,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/domain/policies.py",
+      "status": "added",
+      "additions": 51,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/domain/values.py",
+      "status": "added",
+      "additions": 63,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/infrastructure/calendar_lock.py",
+      "status": "added",
+      "additions": 15,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/infrastructure/persistence/lesson_models.py",
+      "status": "added",
+      "additions": 137,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/infrastructure/persistence/lesson_repository.py",
+      "status": "added",
+      "additions": 385,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/infrastructure/persistence/lesson_snapshots.py",
+      "status": "added",
+      "additions": 68,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/infrastructure/repository.py",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/infrastructure/settings.py",
+      "status": "added",
+      "additions": 33,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/presentation/http/lesson_participation_router.py",
+      "status": "added",
+      "additions": 97,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/presentation/http/lesson_problems.py",
+      "status": "added",
+      "additions": 43,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/presentation/http/lesson_router.py",
+      "status": "added",
+      "additions": 203,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/presentation/http/lesson_schemas.py",
+      "status": "added",
+      "additions": 324,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/students/application/contracts.py",
+      "status": "modified",
+      "additions": 9,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/app/modules/students/application/ports.py",
+      "status": "modified",
+      "additions": 12,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/app/modules/students/application/services/adult_connections.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/students/application/services/collection.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/students/application/services/connections.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/students/application/services/responsibilities.py",
+      "status": "added",
+      "additions": 61,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/students/domain/responsibilities.py",
+      "status": "added",
+      "additions": 25,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/students/infrastructure/persistence/models.py",
+      "status": "modified",
+      "additions": 16,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/students/infrastructure/persistence/repository.py",
+      "status": "modified",
+      "additions": 51,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/app/modules/students/presentation/http/responsibilities_router.py",
+      "status": "added",
+      "additions": 58,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/students/public.py",
+      "status": "modified",
+      "additions": 30,
+      "deletions": 6
+    },
+    {
+      "filename": "backend/app/persistence.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/app/shared/presentation/problems.py",
+      "status": "modified",
+      "additions": 21,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/migrations/versions/0012_card_responsibilities.py",
+      "status": "added",
+      "additions": 36,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/migrations/versions/0013_lessons.py",
+      "status": "added",
+      "additions": 140,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/pyproject.toml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/tests/test_card_responsibilities.py",
+      "status": "added",
+      "additions": 131,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/tests/test_lessons_api.py",
+      "status": "added",
+      "additions": 833,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/tests/test_lessons_application.py",
+      "status": "added",
+      "additions": 71,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/tests/test_lessons_domain.py",
+      "status": "added",
+      "additions": 80,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/tests/test_lessons_storage.py",
+      "status": "added",
+      "additions": 86,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/tests/test_responsibilities_storage.py",
+      "status": "added",
+      "additions": 94,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/decisions/adr-010-card-responsibility.md",
+      "status": "added",
+      "additions": 31,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/decisions/adr-011-lesson-snapshots.md",
+      "status": "added",
+      "additions": 29,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/decisions/adr-012-calendar-writes.md",
+      "status": "added",
+      "additions": 31,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/modules/groups/business-rules.md",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "docs/modules/scheduling/business-rules.md",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 1
+    },
+    {
+      "filename": "docs/modules/students/business-rules.md",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/planned-business-rules.md",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "docs/use-cases/uc-005-create-lesson.md",
+      "status": "modified",
+      "additions": 17,
+      "deletions": 1
+    },
+    {
+      "filename": "tests/rule-map.json",
+      "status": "modified",
+      "additions": 130,
+      "deletions": 0
+    }
+  ],
+  "conversation": [
+    {
+      "body": "Авторская проверка UC-005 по всем 16 BR: критерии Issues tutor-flow-org/backend#45–#85 сопоставлены с реализацией и адресными тестами; карта BR хранится в tests/rule-map.json. Проверены разные владельцы и кабинеты, CSRF, текущее полномочие, истечение ответа, удаление источников, точные цены, независимые ответы, повторы запросов, конкурентные изменения и откат при ошибке истории.\n\nМиграции проверены с существующими данными, откатом и повторным применением; схема сверена с ORM. Полный локальный прогон: 203 backend-теста и 2 браузерных сценария; дополнительные регрессии после ревью прошли отдельно. Штатная PR-проверка пройдена. Это проверка автора, не независимое approval. Слияние — после обязательного CI текущего head.",
+      "created_at": "2026-11-26T13:31:22Z",
+      "updated_at": "2026-11-26T13:31:22Z",
+      "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/86#issuecomment-7193467068",
+      "author": "qubeyond"
+    }
+  ],
+  "reviews": [],
+  "review_comments": [],
+  "commits": [
+    {
+      "sha": "6c20cc9e8f5bc98446b2041e13cd16538fad1e95",
+      "message": "document(docs): назначение занятий и единственный ответственный (Issue #59)",
+      "author": "qubeyond",
+      "date": "2026-11-26T08:20:41Z"
+    },
+    {
+      "sha": "0bb2ebb0668be54616785d1ea59253166037130f",
+      "message": "add(students): назначение и отзыв ответственного за расписание (Issue #75, Issue #83)",
+      "author": "qubeyond",
+      "date": "2026-11-26T08:20:41Z"
+    },
+    {
+      "sha": "2aa57293b42c961e2fb709f7dcb714fb5486b2d4",
+      "message": "refactor(backend): общие проекции карточек и актуальное чтение под блокировкой (Issue #80, Issue #85)",
+      "author": "qubeyond",
+      "date": "2026-11-26T13:28:40Z"
+    },
+    {
+      "sha": "91770efaa773443c3f114e1a3b16ab6d66a47501",
+      "message": "add(scheduling): снимки занятий, согласование, история и блокировки календаря (Issue #70, Issue #73, Issue #74, Issue #76, Issue #78, Issue #79, Issue #80, Issue #81, Issue #82, Issue #84)",
+      "author": "qubeyond",
+      "date": "2026-11-26T13:28:49Z"
+    },
+    {
+      "sha": "c827965c700f7b2e6a91a0358b3f06023140a49e",
+      "message": "add(scheduling): API назначения и собственного участия с проверками гонок и доступа (Issue #70, Issue #71, Issue #72, Issue #73, Issue #74, Issue #77, Issue #79, Issue #80, Issue #81, Issue #82, Issue #85)",
+      "author": "qubeyond",
+      "date": "2026-11-26T13:29:44Z"
+    }
+  ],
+  "destination_repositories": [
+    "backend",
+    "docs",
+    "ops"
+  ],
+  "migration_resolution": {
+    "note": "Включён в перенесённую историю.",
+    "continuation": ""
+  }
+}

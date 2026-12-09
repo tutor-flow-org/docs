@@ -1,0 +1,18 @@
+# Sourcegraph rule misclassifies some 40-character Git SHA1 values.
+# These exact IDs originate in GitHub PR metadata, not credentials.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Verified PR 204/210 Git object SHA values"
+condition = "AND"
+paths = ['migration/pr-history/pr-(204|210)\.json$']
+regexTarget = "secret"
+regexes = [
+  '^01d08f44208b9a3d68215a9dad7484da183768ee$',
+  '^0f0a0e27ce53add9d39f25c90f6430f691f861d3$',
+  '^2a832f60b058c8efda0f9dae6ce38a3d89474032$',
+  '^835213ac9a960a21fe27f5484b3b9eef5a230f6d$',
+  '^d7e83edd2c952279cd92ddfde831b259056f501b$',
+  '^eea52055e1c4763f013b5d6eba0555ff1ed114f4$',
+]

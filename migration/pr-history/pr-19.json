@@ -1,0 +1,63 @@
+{
+  "number": 19,
+  "title": "Сохранять логи скрытого каталога в артефактах CI",
+  "body": "## Задача\n\n[Issue tutor-flow-org/ops#3 — Сохранять логи скрытого каталога в артефактах CI](https://github.com/tutor-flow-org/ops/issues/3)\n\n## Результат\n\nЛоги штатных проверок сохраняются в артефакте диагностики несмотря на скрытый родительский каталог.\n\n- Включена загрузка скрытых файлов только из явно перечисленных каталогов.\n- Для проверяемой диагностики артефакт сохраняется также при ручном запуске CI.\n\n## Проверки\n\n- [x] Критерии задач проверены.\n- [x] Авторское ревью проведено.",
+  "state": "closed",
+  "draft": false,
+  "created_at": "2026-11-25T07:44:47Z",
+  "updated_at": "2026-11-25T07:49:25Z",
+  "closed_at": "2026-11-25T07:49:22Z",
+  "merged_at": "2026-11-25T07:49:22Z",
+  "merge_commit_sha": "a9119f16a94dff90ad2750cfd1472275a672aaeb",
+  "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/19",
+  "author": "qubeyond",
+  "base": {
+    "ref": "dev",
+    "sha": "d4cf61228942b7c10b3bce74db20118822acbb69"
+  },
+  "head": {
+    "ref": "fix/tooling/issue-18",
+    "sha": "f3469f02e402a10f2563d09e3bd36875c58eafe4"
+  },
+  "files": [
+    {
+      "filename": ".github/README.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": ".github/workflows/ci.yml",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1
+    }
+  ],
+  "conversation": [],
+  "reviews": [
+    {
+      "body": "Авторское ревью агента: разрешена загрузка скрытых файлов исключительно из явно заданных путей логов и отчётов. Корневые каталоги и файлы окружения в список не входят; срок хранения — 7 дней. YAML и документационные проверки пройдены. Ручной запуск CI проверяет настоящий архив. Независимое ревью не проводилось.",
+      "submitted_at": "2026-11-25T07:45:44Z",
+      "state": "COMMENTED",
+      "commit_id": "f3469f02e402a10f2563d09e3bd36875c58eafe4",
+      "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/19#pullrequestreview-6053650830",
+      "author": "qubeyond"
+    }
+  ],
+  "review_comments": [],
+  "commits": [
+    {
+      "sha": "f3469f02e402a10f2563d09e3bd36875c58eafe4",
+      "message": "fix(tooling): сохранение скрытого каталога логов CI (Issue #18)",
+      "author": "qubeyond",
+      "date": "2026-11-25T07:44:41Z"
+    }
+  ],
+  "destination_repositories": [
+    ".github"
+  ],
+  "migration_resolution": {
+    "note": "Включён в перенесённую историю.",
+    "continuation": ""
+  }
+}

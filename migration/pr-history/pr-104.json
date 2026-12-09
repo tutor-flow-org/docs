@@ -1,0 +1,293 @@
+{
+  "number": 104,
+  "title": "UC-007: Участники переносят или отменяют занятие",
+  "body": "## Задача\n\n[Issue tutor-flow-org/docs#9 — UC-007 — Участники переносят или отменяют занятие](https://github.com/tutor-flow-org/docs/issues/9)\n\n## Результат\n\nПреподаватель переносит, отменяет и восстанавливает занятия; ответственный запрашивает изменение своего участия.\n\n- Отмена занятия и отдельного участия сохраняет снимки и историю; восстановление обновляет согласование.\n- Версионированные запросы с отзывом, решением преподавателя и защитой от повторного применения.\n- API собственных запросов, проверка прав, миграция хранения и транзакционные регрессии.\n\n## Проверки\n\n- [x] Критерии задач проверены.\n- [x] Сквозной сценарий проверен.\n- [x] Авторское ревью проведено.",
+  "state": "closed",
+  "draft": false,
+  "created_at": "2026-11-27T18:01:51Z",
+  "updated_at": "2026-11-27T18:07:39Z",
+  "closed_at": "2026-11-27T18:07:36Z",
+  "merged_at": "2026-11-27T18:07:36Z",
+  "merge_commit_sha": "344066710b143379219a5472bdb228aceffd6119",
+  "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/104",
+  "author": "qubeyond",
+  "base": {
+    "ref": "dev",
+    "sha": "8aacf1534a0e10a1c682cc006f5ee22b236b5fce"
+  },
+  "head": {
+    "ref": "add/uc-007",
+    "sha": "dafb36d49b0514f28b0b81c10a31e2f638467e82"
+  },
+  "files": [
+    {
+      "filename": "backend/app/composition.py",
+      "status": "modified",
+      "additions": 11,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/app/integrations/scheduling.py",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/app/modules/scheduling/application/lesson_ports.py",
+      "status": "modified",
+      "additions": 16,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/application/services/lesson_access.py",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/app/modules/scheduling/application/services/lesson_cancellation.py",
+      "status": "added",
+      "additions": 100,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/application/services/lesson_changes.py",
+      "status": "modified",
+      "additions": 56,
+      "deletions": 51
+    },
+    {
+      "filename": "backend/app/modules/scheduling/application/services/lesson_collection.py",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/application/services/lesson_participants.py",
+      "status": "modified",
+      "additions": 12,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/application/services/lesson_queries.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/application/services/lesson_requests.py",
+      "status": "added",
+      "additions": 202,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/domain/change_requests.py",
+      "status": "added",
+      "additions": 94,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/domain/lessons.py",
+      "status": "modified",
+      "additions": 66,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/domain/values.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/infrastructure/persistence/change_requests.py",
+      "status": "added",
+      "additions": 149,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/infrastructure/persistence/lesson_models.py",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/app/modules/scheduling/infrastructure/persistence/lesson_repository.py",
+      "status": "modified",
+      "additions": 13,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/infrastructure/persistence/lesson_snapshots.py",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/presentation/http/lesson_changes_router.py",
+      "status": "added",
+      "additions": 220,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/presentation/http/lesson_problems.py",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/presentation/http/lesson_router.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/presentation/http/lesson_schemas.py",
+      "status": "modified",
+      "additions": 12,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/persistence.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/shared/presentation/problems.py",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/migrations/versions/0015_lesson_changes.py",
+      "status": "added",
+      "additions": 79,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/pyproject.toml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/tests/test_lesson_changes_api.py",
+      "status": "added",
+      "additions": 344,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/tests/test_lesson_changes_domain.py",
+      "status": "added",
+      "additions": 102,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/tests/test_lesson_changes_storage.py",
+      "status": "added",
+      "additions": 128,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/tests/test_lessons_api.py",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/tests/test_series_storage.py",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 1
+    },
+    {
+      "filename": "docs/modules/scheduling/business-rules.md",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 8
+    },
+    {
+      "filename": "docs/use-cases/uc-007-reschedule-lesson.md",
+      "status": "modified",
+      "additions": 23,
+      "deletions": 8
+    },
+    {
+      "filename": "docs/use-cases/uc-008-complete-lesson.md",
+      "status": "modified",
+      "additions": 21,
+      "deletions": 8
+    },
+    {
+      "filename": "docs/use-cases/uc-009-book-time.md",
+      "status": "modified",
+      "additions": 22,
+      "deletions": 7
+    },
+    {
+      "filename": "tests/rule-map.json",
+      "status": "modified",
+      "additions": 37,
+      "deletions": 0
+    }
+  ],
+  "conversation": [],
+  "reviews": [
+    {
+      "body": "Авторское ревью: проверены права преподавателя и текущего ответственного, изоляция собственного участия, версии, порядок блокировок карточки → группа → календарь → урок, история и откат транзакции. Проверки UC-007 и регрессии занятий/серий выполнены; миграция со старыми данными и ограничения БД проверены. Это проверка автора, не независимый approval.",
+      "submitted_at": "2026-11-27T18:02:31Z",
+      "state": "COMMENTED",
+      "commit_id": "c7ca1c7b5639cd38f8c172607fec26b514713dbb",
+      "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/104#pullrequestreview-6091849651",
+      "author": "qubeyond"
+    }
+  ],
+  "review_comments": [],
+  "commits": [
+    {
+      "sha": "722494304550aea301590636822205e225f5722d",
+      "message": "document(scheduling): согласовать три сценария расписания для MVP (Issue #95)",
+      "author": "qubeyond",
+      "date": "2026-11-27T18:00:11Z"
+    },
+    {
+      "sha": "01d97ad7560182efe277602b3a02bcfbbc5eec91",
+      "message": "add(scheduling): отмена и запросы изменения участия (Issue #98, Issue #99)",
+      "author": "qubeyond",
+      "date": "2026-11-27T18:00:11Z"
+    },
+    {
+      "sha": "4721629d5f58286d7c4c7d2ff745cbb5e6461741",
+      "message": "add(scheduling): хранение отмен и запросов с историей (Issue #102)",
+      "author": "qubeyond",
+      "date": "2026-11-27T18:00:11Z"
+    },
+    {
+      "sha": "8b4bdef79a5722400097ff1eaeda104ce159602a",
+      "message": "add(scheduling): API рассмотрения запросов и отмены участия (Issue #95)",
+      "author": "qubeyond",
+      "date": "2026-11-27T18:00:11Z"
+    },
+    {
+      "sha": "c7ca1c7b5639cd38f8c172607fec26b514713dbb",
+      "message": "test(scheduling): проверить правила и обновление старой схемы (Issue #102)",
+      "author": "qubeyond",
+      "date": "2026-11-27T18:01:47Z"
+    },
+    {
+      "sha": "dafb36d49b0514f28b0b81c10a31e2f638467e82",
+      "message": "fix(scheduling): восстанавливать только выбранное участие (Issue #103)",
+      "author": "qubeyond",
+      "date": "2026-11-27T18:02:48Z"
+    }
+  ],
+  "destination_repositories": [
+    "backend",
+    "docs",
+    "ops"
+  ],
+  "migration_resolution": {
+    "note": "Включён в перенесённую историю.",
+    "continuation": ""
+  }
+}

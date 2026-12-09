@@ -1,0 +1,273 @@
+{
+  "number": 10,
+  "title": "UC-001 — преподаватель начинает работу",
+  "body": "## Задача\n\n[Issue tutor-flow-org/docs#2 — UC-001 — Преподаватель начинает работу](https://github.com/montclere/tutorflow/issues/4)\n\n## Результат\n\nПреподаватель регистрируется по email или телефону, подтверждает контакт и открывает свой кабинет. Настройку профиля можно пропустить или сделать позже.\n\n- Добавлены регистрация, вход, выход и редактирование профиля.\n- В кабинете доступны настройки профиля и создание личного календарного блока. Новый блок использует сохранённый часовой пояс, без настройки применяется UTC.\n\n## Проверки\n\n- [x] Критерии задач проверены.\n- [x] Итоговое ревью проведено.\n- [x] Сквозной UC-001 пройден в Chromium с API и PostgreSQL.\n- [x] Оба канала подтверждения проверены через локальный Mailpit.",
+  "state": "closed",
+  "draft": false,
+  "created_at": "2026-11-24T07:53:45Z",
+  "updated_at": "2026-11-24T08:40:06Z",
+  "closed_at": "2026-11-24T08:39:31Z",
+  "merged_at": "2026-11-24T08:39:31Z",
+  "merge_commit_sha": "63893dede84a98f7527dd83aa053ec7bc9559148",
+  "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/10",
+  "author": "montclere",
+  "base": {
+    "ref": "dev",
+    "sha": "823e5c78dfd4f3e5e5aa3ec4b21a37fc02874000"
+  },
+  "head": {
+    "ref": "uc-001-teacher-account-api",
+    "sha": "68c36bbed37b9dba06596235a9a64fcbd1b9abc3"
+  },
+  "files": [
+    {
+      "filename": "backend/alembic.ini",
+      "status": "added",
+      "additions": 4,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/database.py",
+      "status": "added",
+      "additions": 12,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/main.py",
+      "status": "modified",
+      "additions": 43,
+      "deletions": 5
+    },
+    {
+      "filename": "backend/app/modules/identity/delivery.py",
+      "status": "added",
+      "additions": 94,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/identity/models.py",
+      "status": "added",
+      "additions": 65,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/identity/public.py",
+      "status": "added",
+      "additions": 19,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/identity/router.py",
+      "status": "added",
+      "additions": 310,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/identity/service.py",
+      "status": "added",
+      "additions": 274,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/models.py",
+      "status": "added",
+      "additions": 22,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/router.py",
+      "status": "added",
+      "additions": 70,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/scheduling/service.py",
+      "status": "added",
+      "additions": 57,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/migrations/env.py",
+      "status": "added",
+      "additions": 39,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/migrations/script.py.mako",
+      "status": "added",
+      "additions": 28,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/migrations/versions/0001_identity.py",
+      "status": "added",
+      "additions": 86,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/migrations/versions/0002_calendar_blocks.py",
+      "status": "added",
+      "additions": 33,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/pyproject.toml",
+      "status": "modified",
+      "additions": 11,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/tests/__init__.py",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/tests/e2e_server.py",
+      "status": "added",
+      "additions": 37,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/tests/postgres_testkit.py",
+      "status": "added",
+      "additions": 90,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/tests/rule-map.json",
+      "status": "modified",
+      "additions": 18,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/tests/test_identity.py",
+      "status": "added",
+      "additions": 306,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/uv.lock",
+      "status": "modified",
+      "additions": 223,
+      "deletions": 0
+    },
+    {
+      "filename": "deploy/.env.example",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 0
+    },
+    {
+      "filename": "deploy/compose.yaml",
+      "status": "modified",
+      "additions": 9,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/business-rules.md",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 5
+    },
+    {
+      "filename": "docs/identity-api.md",
+      "status": "added",
+      "additions": 41,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/stages.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2
+    },
+    {
+      "filename": "docs/use-cases.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2
+    },
+    {
+      "filename": "frontend/src/App.tsx",
+      "status": "modified",
+      "additions": 165,
+      "deletions": 4
+    },
+    {
+      "filename": "frontend/src/Cabinet.tsx",
+      "status": "added",
+      "additions": 180,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/api.ts",
+      "status": "added",
+      "additions": 83,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/index.css",
+      "status": "modified",
+      "additions": 61,
+      "deletions": 1
+    },
+    {
+      "filename": "frontend/vite.config.ts",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 6
+    },
+    {
+      "filename": "tests/e2e/playwright.config.ts",
+      "status": "modified",
+      "additions": 23,
+      "deletions": 10
+    },
+    {
+      "filename": "tests/e2e/teacher-workspace.spec.ts",
+      "status": "added",
+      "additions": 52,
+      "deletions": 0
+    }
+  ],
+  "conversation": [],
+  "reviews": [],
+  "review_comments": [],
+  "commits": [
+    {
+      "sha": "11f27ad855d88745963a1f09c60f502cbd717180",
+      "message": "Добавление(аккаунты): регистрация и вход преподавателя (Issue #5, Issue #6)",
+      "author": "qubeyond",
+      "date": "2026-11-24T08:25:37Z"
+    },
+    {
+      "sha": "7854c9766d3a1ddad16cc681e8acefdc01010fac",
+      "message": "Добавление(профиль): редактирование настроек преподавателя (Issue #7)",
+      "author": "qubeyond",
+      "date": "2026-11-24T08:25:49Z"
+    },
+    {
+      "sha": "a3ac50faad17a2e78e26b25692d5c83c2683e6c9",
+      "message": "Добавление(календарь): применён часовой пояс профиля к личному блоку (Issue #9)",
+      "author": "qubeyond",
+      "date": "2026-11-24T08:36:55Z"
+    },
+    {
+      "sha": "68c36bbed37b9dba06596235a9a64fcbd1b9abc3",
+      "message": "Добавление(кабинет): преподаватель проходит первый сценарий в браузере (Issue #8)",
+      "author": "qubeyond",
+      "date": "2026-11-24T08:37:12Z"
+    }
+  ],
+  "destination_repositories": [
+    "backend",
+    "docs",
+    "frontend",
+    "ops"
+  ],
+  "migration_resolution": {
+    "note": "Включён в перенесённую историю.",
+    "continuation": ""
+  }
+}

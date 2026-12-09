@@ -1,0 +1,2219 @@
+[
+  {
+    "old_number": 4,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/4",
+    "new_url": "https://github.com/tutor-flow-org/docs/issues/2",
+    "title": "[UC-001] Преподаватель начинает работу",
+    "state": "closed",
+    "issue_type": {
+      "name": "Feature"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 5,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/5",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/3",
+    "title": "[BR-075] identity — Назначить роль преподавателя при регистрации",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 4,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 6,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/6",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/4",
+    "title": "[BR-001] identity — Зарегистрировать преподавателя и открыть его кабинет",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 4,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 7,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/7",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/5",
+    "title": "[BR-002] identity — Открыть кабинет без предварительной настройки профиля",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 4,
+    "blocked_by_old_numbers": [
+      6
+    ]
+  },
+  {
+    "old_number": 8,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/8",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/6",
+    "title": "[BR-003] identity — Показать редактирование профиля как первое действие",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 4,
+    "blocked_by_old_numbers": [
+      7
+    ]
+  },
+  {
+    "old_number": 9,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/9",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/7",
+    "title": "[BR-004] scheduling — Применять настройки по умолчанию при создании объектов",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 4,
+    "blocked_by_old_numbers": [
+      7
+    ]
+  },
+  {
+    "old_number": 12,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/12",
+    "new_url": "https://github.com/tutor-flow-org/.github/issues/2",
+    "title": "Настроить GitHub-процесс организации",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 16,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/16",
+    "new_url": "https://github.com/tutor-flow-org/.github/issues/3",
+    "title": "Исправить проверку заголовков Dependabot",
+    "state": "closed",
+    "issue_type": {
+      "name": "Bug"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 18,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/18",
+    "new_url": "https://github.com/tutor-flow-org/ops/issues/3",
+    "title": "Сохранять логи скрытого каталога в артефактах CI",
+    "state": "closed",
+    "issue_type": {
+      "name": "Bug"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 20,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/20",
+    "new_url": "https://github.com/tutor-flow-org/agents/issues/2",
+    "title": "Согласовать процедуры агента с автоматизацией GitHub",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 22,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/22",
+    "new_url": "https://github.com/tutor-flow-org/docs/issues/3",
+    "title": "[UC-002] Преподаватель добавляет или приглашает ученика",
+    "state": "closed",
+    "issue_type": {
+      "name": "Feature"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": [
+      23
+    ]
+  },
+  {
+    "old_number": 23,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/23",
+    "new_url": "https://github.com/tutor-flow-org/agents/issues/3",
+    "title": "Проверять новые требования из head PR доверенным кодом",
+    "state": "closed",
+    "issue_type": {
+      "name": "Bug"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 25,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/25",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/8",
+    "title": "[BR-005] students — CRUD карточки ученика",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 22,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 26,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/26",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/9",
+    "title": "[BR-006] students — Карточка без подключённого аккаунта",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 22,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 27,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/27",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/10",
+    "title": "[BR-007] students — Выпуск и просмотр приглашения",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 22,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 28,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/28",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/11",
+    "title": "[BR-008] identity — Регистрация и вход приглашённого ученика",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 22,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 29,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/29",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/12",
+    "title": "[BR-009] students — Независимые подключения преподавателей",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 22,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 30,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/30",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/13",
+    "title": "[BR-010] students — Изоляция данных карточек",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 22,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 31,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/31",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/14",
+    "title": "[BR-011] students — Профиль ученика и подключения",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 22,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 32,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/32",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/15",
+    "title": "[BR-012] students — Срок, отзыв и одноразовое принятие ссылки",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 22,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 33,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/33",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/16",
+    "title": "[BR-076] students — Учебные профили и стоимость в рублях",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 22,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 34,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/34",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/17",
+    "title": "[BR-077] students — Отключение и повторное подключение",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 22,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 35,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/35",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/18",
+    "title": "[BR-078] students — Архив, восстановление и полное удаление",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 22,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 36,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/36",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/19",
+    "title": "[BR-079] students — Разрешённый профиль подключённого аккаунта",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 22,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 37,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/37",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/20",
+    "title": "[BR-080] identity — Собственный профиль ученика",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 22,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 38,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/38",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/21",
+    "title": "[BR-081] students — Сквозной API и проверка гонок",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 22,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 40,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/40",
+    "new_url": "https://github.com/tutor-flow-org/docs/issues/4",
+    "title": "[UC-003] Преподаватель подключает взрослого",
+    "state": "closed",
+    "issue_type": {
+      "name": "Feature"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 41,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/41",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/22",
+    "title": "[BR-013] students — Приглашение взрослого из карточки",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 40,
+    "blocked_by_old_numbers": [
+      48,
+      47
+    ]
+  },
+  {
+    "old_number": 42,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/42",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/23",
+    "title": "[BR-014] students — Изоляция доступа взрослого",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 40,
+    "blocked_by_old_numbers": [
+      44
+    ]
+  },
+  {
+    "old_number": 43,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/43",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/24",
+    "title": "[BR-015] identity — Вход существующего взрослого",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 40,
+    "blocked_by_old_numbers": [
+      48
+    ]
+  },
+  {
+    "old_number": 44,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/44",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/25",
+    "title": "[BR-016] students — Несколько детей и преподавателей",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 40,
+    "blocked_by_old_numbers": [
+      43
+    ]
+  },
+  {
+    "old_number": 45,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/45",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/26",
+    "title": "[BR-017] students — Границы наблюдения взрослого",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 40,
+    "blocked_by_old_numbers": [
+      43
+    ]
+  },
+  {
+    "old_number": 46,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/46",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/27",
+    "title": "[BR-018] students — Разрешённые сведения и стоимость",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 40,
+    "blocked_by_old_numbers": [
+      42
+    ]
+  },
+  {
+    "old_number": 47,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/47",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/28",
+    "title": "[BR-082] students — Не более двух взрослых и защита от гонок",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 40,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 48,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/48",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/29",
+    "title": "[BR-083] students — Независимые ограниченные приглашения",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 40,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 49,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/49",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/30",
+    "title": "[BR-084] identity — Роль и собственный профиль взрослого",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 40,
+    "blocked_by_old_numbers": [
+      43
+    ]
+  },
+  {
+    "old_number": 50,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/50",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/31",
+    "title": "[BR-085] students — Отключение, архив и удаление",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 40,
+    "blocked_by_old_numbers": [
+      44
+    ]
+  },
+  {
+    "old_number": 51,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/51",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/32",
+    "title": "[BR-086] students — Сквозной API и атомарная регистрация",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 40,
+    "blocked_by_old_numbers": [
+      57,
+      56,
+      55,
+      54,
+      50,
+      49,
+      48,
+      47,
+      46,
+      45,
+      44,
+      43,
+      42,
+      41
+    ]
+  },
+  {
+    "old_number": 52,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/52",
+    "new_url": "https://github.com/tutor-flow-org/docs/issues/5",
+    "title": "[UC-010] Взрослый управляет детским входом",
+    "state": "closed",
+    "issue_type": {
+      "name": "Feature"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": [
+      40
+    ]
+  },
+  {
+    "old_number": 54,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/54",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/33",
+    "title": "[BR-087] identity — Контексты кабинетов одного аккаунта",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 40,
+    "blocked_by_old_numbers": [
+      57
+    ]
+  },
+  {
+    "old_number": 55,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/55",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/34",
+    "title": "[BR-088] students — Запрет самосвязей карточки",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 40,
+    "blocked_by_old_numbers": [
+      57
+    ]
+  },
+  {
+    "old_number": 56,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/56",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/35",
+    "title": "[BR-089] identity — Атомарное подключение ролей",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 40,
+    "blocked_by_old_numbers": [
+      55,
+      54
+    ]
+  },
+  {
+    "old_number": 57,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/57",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/36",
+    "title": "[BR-090] identity — Сохранность миграции ролей и связей",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 40,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 58,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/58",
+    "new_url": "https://github.com/tutor-flow-org/docs/issues/6",
+    "title": "[UC-004] Преподаватель управляет группой",
+    "state": "closed",
+    "issue_type": {
+      "name": "Feature"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 59,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/59",
+    "new_url": "https://github.com/tutor-flow-org/docs/issues/7",
+    "title": "[UC-005] Преподаватель создаёт и согласовывает занятие",
+    "state": "closed",
+    "issue_type": {
+      "name": "Feature"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": [
+      58
+    ]
+  },
+  {
+    "old_number": 60,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/60",
+    "new_url": "https://github.com/tutor-flow-org/docs/issues/8",
+    "title": "[UC-006] Преподаватель задаёт регулярное расписание",
+    "state": "closed",
+    "issue_type": {
+      "name": "Feature"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": [
+      59
+    ]
+  },
+  {
+    "old_number": 61,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/61",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/37",
+    "title": "[BR-021] groups — Группа и собственный жизненный цикл",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 58,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 62,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/62",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/38",
+    "title": "[BR-022] groups — Состав из карточек своего преподавателя",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 58,
+    "blocked_by_old_numbers": [
+      61
+    ]
+  },
+  {
+    "old_number": 63,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/63",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/39",
+    "title": "[BR-023] groups — Самостоятельный контекст группы",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 58,
+    "blocked_by_old_numbers": [
+      61
+    ]
+  },
+  {
+    "old_number": 64,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/64",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/40",
+    "title": "[BR-024] groups — Независимость индивидуальных условий",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 58,
+    "blocked_by_old_numbers": [
+      66,
+      62
+    ]
+  },
+  {
+    "old_number": 65,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/65",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/41",
+    "title": "[BR-027] groups — Архив, восстановление и удаление группы",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 58,
+    "blocked_by_old_numbers": [
+      62,
+      61
+    ]
+  },
+  {
+    "old_number": 66,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/66",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/42",
+    "title": "[BR-091] groups — Персональные цены и расчёт общей суммы",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 58,
+    "blocked_by_old_numbers": [
+      62
+    ]
+  },
+  {
+    "old_number": 67,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/67",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/43",
+    "title": "[BR-092] groups — Безопасный обзор собственного участия",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 58,
+    "blocked_by_old_numbers": [
+      62
+    ]
+  },
+  {
+    "old_number": 68,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/68",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/44",
+    "title": "[BR-093] groups — Атомарное прекращение членства при архиве карточки",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 58,
+    "blocked_by_old_numbers": [
+      62
+    ]
+  },
+  {
+    "old_number": 70,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/70",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/45",
+    "title": "[BR-028] scheduling — Индивидуальные и групповые занятия",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 59,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 71,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/71",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/46",
+    "title": "[BR-029] scheduling — Занятия без аккаунта ученика",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 59,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 72,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/72",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/47",
+    "title": "[BR-030] scheduling — Минимальные данные создания",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 59,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 73,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/73",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/48",
+    "title": "[BR-031] scheduling — Содержание и снимок условий занятия",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 59,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 74,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/74",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/49",
+    "title": "[BR-032] scheduling — Назначение со сбором ответов",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 59,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 75,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/75",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/50",
+    "title": "[BR-033] students — Единственный ответственный за расписание",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 59,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 76,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/76",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/51",
+    "title": "[BR-034] scheduling — Предупреждения о пересечениях",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 59,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 77,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/77",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/52",
+    "title": "[BR-035] scheduling — Приватность занятости ученика",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 59,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 78,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/78",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/53",
+    "title": "[BR-036] scheduling — Личная занятость отдельно от уроков",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 59,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 79,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/79",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/54",
+    "title": "[BR-094] scheduling — Настройки преподавателя и выбор цены",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 59,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 80,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/80",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/55",
+    "title": "[BR-095] scheduling — Независимый снимок состава и цен",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 59,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 81,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/81",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/56",
+    "title": "[BR-096] scheduling — Полномочия и срок ответа на предложение",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 59,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 82,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/82",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/57",
+    "title": "[BR-097] scheduling — Повторы, версии и история изменений",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 59,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 83,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/83",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/58",
+    "title": "[BR-098] students — Жизненный цикл ответственного",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 59,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 84,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/84",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/59",
+    "title": "[BR-099] scheduling — Время UTC и безопасные предупреждения",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 59,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 85,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/85",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/60",
+    "title": "[BR-025] scheduling — Состав и календарь отдельного группового занятия",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 59,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 87,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/87",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/61",
+    "title": "[BR-037] scheduling — Правило повторения и отдельные занятия",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 60,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 88,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/88",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/62",
+    "title": "[BR-038] scheduling — Окончание и ограниченное разворачивание серии",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 60,
+    "blocked_by_old_numbers": [
+      87
+    ]
+  },
+  {
+    "old_number": 89,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/89",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/63",
+    "title": "[BR-039] scheduling — Пауза и возобновление расписания",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 60,
+    "blocked_by_old_numbers": [
+      90
+    ]
+  },
+  {
+    "old_number": 90,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/90",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/64",
+    "title": "[BR-040] scheduling — Изменение одного урока и будущих частей серии",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 60,
+    "blocked_by_old_numbers": [
+      87
+    ]
+  },
+  {
+    "old_number": 91,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/91",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/65",
+    "title": "[BR-041] scheduling — Каникулы и подтверждённые события",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 60,
+    "blocked_by_old_numbers": [
+      89
+    ]
+  },
+  {
+    "old_number": 92,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/92",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/66",
+    "title": "[BR-042] scheduling — Снимок состава групповой серии",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 60,
+    "blocked_by_old_numbers": [
+      87
+    ]
+  },
+  {
+    "old_number": 93,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/93",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/67",
+    "title": "[BR-043] scheduling — Изолированные исключения серии",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 60,
+    "blocked_by_old_numbers": [
+      90
+    ]
+  },
+  {
+    "old_number": 95,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/95",
+    "new_url": "https://github.com/tutor-flow-org/docs/issues/9",
+    "title": "[UC-007] Участники переносят или отменяют занятие",
+    "state": "closed",
+    "issue_type": {
+      "name": "Feature"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 96,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/96",
+    "new_url": "https://github.com/tutor-flow-org/docs/issues/10",
+    "title": "[UC-008] Преподаватель проводит и завершает занятие",
+    "state": "closed",
+    "issue_type": {
+      "name": "Feature"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 97,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/97",
+    "new_url": "https://github.com/tutor-flow-org/docs/issues/11",
+    "title": "[UC-009] Преподаватель открывает время для записи",
+    "state": "closed",
+    "issue_type": {
+      "name": "Feature"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 98,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/98",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/68",
+    "title": "[BR-044] scheduling — Отмена и восстановление занятия",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 95,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 99,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/99",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/69",
+    "title": "[BR-045] scheduling — Запрос изменения собственного участия",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 95,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 100,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/100",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/70",
+    "title": "[BR-046] scheduling — Перенос через редактирование занятия",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 95,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 101,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/101",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/71",
+    "title": "[BR-047] scheduling — Актуальное расписание участников",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 95,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 102,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/102",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/72",
+    "title": "[BR-048] scheduling — История изменений и запросов",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 95,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 103,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/103",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/73",
+    "title": "[BR-052] scheduling — Отмена отдельного участия группы",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 95,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 105,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/105",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/74",
+    "title": "[BR-053] scheduling — Раздельные результаты и посещаемость",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 96,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 106,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/106",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/75",
+    "title": "[BR-054] scheduling — Ручное проведение и исправление результата",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 96,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 107,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/107",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/76",
+    "title": "[BR-055] scheduling — Персональная посещаемость",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 96,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 108,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/108",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/77",
+    "title": "[BR-056] scheduling — Права на отметки участия",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 96,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 109,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/109",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/78",
+    "title": "[BR-057] scheduling — Очередь необработанных занятий",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 96,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 110,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/110",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/79",
+    "title": "[BR-061] scheduling — Отсутствие автоматического проведения",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 96,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 112,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/112",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/80",
+    "title": "[BR-062] scheduling — Публикация свободного времени",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 97,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 113,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/113",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/81",
+    "title": "[BR-063] scheduling — Регулярная доступность",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 97,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 114,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/114",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/82",
+    "title": "[BR-064] scheduling — Ячейки и свободный остаток",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 97,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 115,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/115",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/83",
+    "title": "[BR-065] scheduling — Мгновенная запись и подтверждение",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 97,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 116,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/116",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/84",
+    "title": "[BR-066] scheduling — Ограниченный резерв",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 97,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 117,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/117",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/85",
+    "title": "[BR-067] scheduling — Права на самостоятельную запись",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 97,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 118,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/118",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/86",
+    "title": "[BR-068] scheduling — Аудитория свободного времени",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 97,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 119,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/119",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/87",
+    "title": "[BR-069] scheduling — Выбор альтернативы занятия",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 97,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 120,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/120",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/88",
+    "title": "[BR-070] scheduling — Удобные часы ученика",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 97,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 122,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/122",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/89",
+    "title": "Сохранить удаление отменённого будущего урока",
+    "state": "closed",
+    "issue_type": {
+      "name": "Bug"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 124,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/124",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/90",
+    "title": "[BR-020] identity — Управление и восстановление детского входа",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 52,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 125,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/125",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/91",
+    "title": "[BR-019] identity — Независимая учебная идентичность ребёнка",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 52,
+    "blocked_by_old_numbers": [
+      124
+    ]
+  },
+  {
+    "old_number": 126,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/126",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/92",
+    "title": "[BR-100] students — Создание детского аккаунта из карточки",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 52,
+    "blocked_by_old_numbers": [
+      125,
+      124
+    ]
+  },
+  {
+    "old_number": 127,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/127",
+    "new_url": "https://github.com/tutor-flow-org/docs/issues/12",
+    "title": "Уточнить условия запуска детских аккаунтов в России",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 129,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/129",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/93",
+    "title": "Определить доступ к учебной истории при смене аккаунта ученика",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 130,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/130",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/94",
+    "title": "Настроить доступ к прошлой истории группы (BR-026)",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 131,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/131",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/95",
+    "title": "Реализовать восстановление доступа и управление аккаунтом",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 132,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/132",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/96",
+    "title": "Реализовать уведомления и напоминания (BR-049)",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 133,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/133",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/97",
+    "title": "Реализовать автоматизацию завершения занятий (BR-058–BR-060, BR-073)",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 134,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/134",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/98",
+    "title": "Реализовать финансовый учёт занятий (BR-050, BR-051, BR-074)",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 135,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/135",
+    "new_url": "https://github.com/tutor-flow-org/frontend/issues/4",
+    "title": "Реализовать интерфейсы UC-002–UC-010 (BR-072)",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 136,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/136",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/99",
+    "title": "Закрепить сквозную изоляцию учебных пространств (BR-071)",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 137,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/137",
+    "new_url": "https://github.com/tutor-flow-org/docs/issues/13",
+    "title": "Подготовить проверенный каталог платформы: источники, права, актуальность и контроль качества",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 138,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/138",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/100",
+    "title": "Разработать классификацию и специализированный банк ОГЭ/ЕГЭ по русскому языку и математике",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": [
+      137
+    ]
+  },
+  {
+    "old_number": 139,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/139",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/101",
+    "title": "Реализовать автоматический подбор заданий по параметрам",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 140,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/140",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/102",
+    "title": "Реализовать персональный подбор по ошибкам и прогрессу ученика",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": [
+      160,
+      151
+    ]
+  },
+  {
+    "old_number": 141,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/141",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/103",
+    "title": "Реализовать импорт материалов из документов, фотографий и разрешённых внешних источников",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 142,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/142",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/104",
+    "title": "Добавить AI-заполнение карточек и генерацию тестов",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": [
+      157
+    ]
+  },
+  {
+    "old_number": 143,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/143",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/105",
+    "title": "Разработать предметные типы карточек и расширенный редактор заданий",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 144,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/144",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/106",
+    "title": "Разработать расширенные режимы прохождения и оценивания тестов",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 145,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/145",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/107",
+    "title": "Реализовать AI-проверку текстовых ответов",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": [
+      160
+    ]
+  },
+  {
+    "old_number": 146,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/146",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/108",
+    "title": "Реализовать гостевое прохождение по индивидуальной ссылке и подключение аккаунта",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": [
+      160,
+      159
+    ]
+  },
+  {
+    "old_number": 147,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/147",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/109",
+    "title": "Разработать общие работы группы для текущих и будущих участников",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": [
+      158,
+      130
+    ]
+  },
+  {
+    "old_number": 148,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/148",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/110",
+    "title": "Разработать обмен и публикацию материалов преподавателями",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 149,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/149",
+    "new_url": "https://github.com/tutor-flow-org/frontend/issues/5",
+    "title": "Реализовать интерфейсы заданий и тестов UC-011–015",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": [
+      160,
+      159,
+      158,
+      157,
+      156
+    ]
+  },
+  {
+    "old_number": 150,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/150",
+    "new_url": "https://github.com/tutor-flow-org/docs/issues/14",
+    "title": "Проработать добровольные методические улучшения: повторение, воспроизведение и обратная связь",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 151,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/151",
+    "new_url": "https://github.com/tutor-flow-org/docs/issues/15",
+    "title": "Проработать учебную аналитику, прогресс и связи заданий с учебными целями",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 152,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/152",
+    "new_url": "https://github.com/tutor-flow-org/docs/issues/16",
+    "title": "Проработать возврат на доработку, повторные попытки и исправления оценок",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": [
+      160,
+      159
+    ]
+  },
+  {
+    "old_number": 153,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/153",
+    "new_url": "https://github.com/tutor-flow-org/docs/issues/17",
+    "title": "Проработать жизненный цикл файлов, квоты и масштабирование хранилища учебных материалов",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 154,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/154",
+    "new_url": "https://github.com/tutor-flow-org/docs/issues/18",
+    "title": "Проработать сквозные сценарии заданий с уведомлениями, календарём и завершением занятия",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": [
+      158,
+      133
+    ]
+  },
+  {
+    "old_number": 155,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/155",
+    "new_url": "https://github.com/tutor-flow-org/docs/issues/19",
+    "title": "Проработать облачные интеграции и обмен заданиями с внешними платформами",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 156,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/156",
+    "new_url": "https://github.com/tutor-flow-org/docs/issues/20",
+    "title": "[UC-011] Преподаватель подготавливает и переиспользует задания",
+    "state": "closed",
+    "issue_type": {
+      "name": "Feature"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 157,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/157",
+    "new_url": "https://github.com/tutor-flow-org/docs/issues/21",
+    "title": "[UC-012] Преподаватель составляет интерактивный тест",
+    "state": "open",
+    "issue_type": {
+      "name": "Feature"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": [
+      156
+    ]
+  },
+  {
+    "old_number": 158,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/158",
+    "new_url": "https://github.com/tutor-flow-org/docs/issues/22",
+    "title": "[UC-013] Преподаватель назначает учебную работу",
+    "state": "open",
+    "issue_type": {
+      "name": "Feature"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": [
+      157
+    ]
+  },
+  {
+    "old_number": 159,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/159",
+    "new_url": "https://github.com/tutor-flow-org/docs/issues/23",
+    "title": "[UC-014] Ученик выполняет и сдаёт работу",
+    "state": "open",
+    "issue_type": {
+      "name": "Feature"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": [
+      158
+    ]
+  },
+  {
+    "old_number": 160,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/160",
+    "new_url": "https://github.com/tutor-flow-org/docs/issues/24",
+    "title": "[UC-015] Преподаватель проверяет работу, участники видят результаты",
+    "state": "open",
+    "issue_type": {
+      "name": "Feature"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": [
+      159
+    ]
+  },
+  {
+    "old_number": 161,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/161",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/111",
+    "title": "[BR-101] assignments — Личный банк, поиск и коллекции",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 156,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 162,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/162",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/112",
+    "title": "[BR-102] assignments — Состав материала и закрытые файлы",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 156,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 163,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/163",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/113",
+    "title": "[BR-103] assignments — Необязательная классификация",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 156,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 164,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/164",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/114",
+    "title": "[BR-108] assignments — Удаление записи банка",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 156,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 165,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/165",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/115",
+    "title": "[BR-109] assignments — Изоляция личного банка",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 156,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 166,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/166",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/116",
+    "title": "[BR-110] assignments — Конструктор и переиспользование карточек",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 157,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 167,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/167",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/117",
+    "title": "[BR-111] assignments — Содержание базовой карточки",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 157,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 168,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/168",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/118",
+    "title": "[BR-112] assignments — Четыре типа ответов",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 157,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 169,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/169",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/119",
+    "title": "[BR-113] assignments — Баллы карточки и теста",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 157,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 170,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/170",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/120",
+    "title": "[BR-114] assignments — Настройки теста",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 157,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 171,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/171",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/121",
+    "title": "[BR-115] assignments — Снимок карточки в тесте",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 157,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 172,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/172",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/122",
+    "title": "[BR-116] assignments — Черновик и готовность",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 157,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 173,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/173",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/123",
+    "title": "[BR-119] assignments — Сохранение карточки в банк по желанию",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 157,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 174,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/174",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/124",
+    "title": "[BR-120] assignments — Копирование и предпросмотр",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 157,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 175,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/175",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/125",
+    "title": "[BR-121] assignments — Заметки и правильные ответы",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 157,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 176,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/176",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/126",
+    "title": "[BR-122] assignments — Назначение с необязательным уроком",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 158,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 177,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/177",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/127",
+    "title": "[BR-123] assignments — Выбор получателей",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 158,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 178,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/178",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/128",
+    "title": "[BR-124] assignments — Состав и параметры работы",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 158,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 179,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/179",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/129",
+    "title": "[BR-125] assignments — Время открытия",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 158,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 180,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/180",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/130",
+    "title": "[BR-126] assignments — Назначение без аккаунта",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 158,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 181,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/181",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/131",
+    "title": "[BR-127] assignments — Фиксированные получатели",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 158,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 182,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/182",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/132",
+    "title": "[BR-128] assignments — Исправление неначатых экземпляров",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 158,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 183,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/183",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/133",
+    "title": "[BR-129] assignments — Отмена назначения",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 158,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 184,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/184",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/134",
+    "title": "[BR-130] assignments — Настройка поздней сдачи",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 158,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 185,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/185",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/135",
+    "title": "[BR-131] assignments — Доступ к истории карточки",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 158,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 186,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/186",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/136",
+    "title": "[BR-132] assignments — Изменение сроков",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 158,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 187,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/187",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/137",
+    "title": "[BR-133] assignments — Получатели из занятия",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 158,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 188,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/188",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/138",
+    "title": "[BR-134] assignments — Жизненный цикл карточки",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": 158,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 190,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/190",
+    "new_url": "https://github.com/tutor-flow-org/backend/issues/139",
+    "title": "Объединить поиск и организацию материалов, карточек и тестов в личном банке",
+    "state": "open",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 191,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/191",
+    "new_url": "https://github.com/tutor-flow-org/frontend/issues/6",
+    "title": "Интегрировать существующий интерфейс кабинетов с актуальным API",
+    "state": "open",
+    "issue_type": null,
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 192,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/192",
+    "new_url": "https://github.com/tutor-flow-org/frontend/issues/7",
+    "title": "Дизайн-система кабинетов: навигация, типографика и состояния",
+    "state": "open",
+    "issue_type": null,
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 193,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/193",
+    "new_url": "https://github.com/tutor-flow-org/frontend/issues/8",
+    "title": "Кабинет преподавателя: обзор, ученики, группы и приглашения",
+    "state": "open",
+    "issue_type": null,
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 194,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/194",
+    "new_url": "https://github.com/tutor-flow-org/frontend/issues/9",
+    "title": "Расписание: занятия, серии, переносы, завершение и доступные часы",
+    "state": "open",
+    "issue_type": null,
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 195,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/195",
+    "new_url": "https://github.com/tutor-flow-org/frontend/issues/10",
+    "title": "Кабинеты ученика и взрослого: расписание, права и детский вход",
+    "state": "open",
+    "issue_type": null,
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 196,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/196",
+    "new_url": "https://github.com/tutor-flow-org/frontend/issues/11",
+    "title": "Банк заданий и конструктор тестов: тематический UI",
+    "state": "open",
+    "issue_type": null,
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 197,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/197",
+    "new_url": "https://github.com/tutor-flow-org/frontend/issues/12",
+    "title": "Назначение, прохождение и проверка работы: экраны по ролям",
+    "state": "open",
+    "issue_type": null,
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 198,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/198",
+    "new_url": "https://github.com/tutor-flow-org/frontend/issues/13",
+    "title": "Финансы, прогресс, тренажёр и AI: оформить будущие экраны",
+    "state": "open",
+    "issue_type": null,
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  },
+  {
+    "old_number": 206,
+    "old_url": "https://github.com/tutor-flow-org/tutorflow/issues/206",
+    "new_url": "https://github.com/tutor-flow-org/frontend/issues/14",
+    "title": "Обновление лендинга, тарифов и оформления кабинета ученика",
+    "state": "closed",
+    "issue_type": {
+      "name": "Task"
+    },
+    "parent_old_number": null,
+    "blocked_by_old_numbers": []
+  }
+]

@@ -1,0 +1,70 @@
+{
+  "number": 123,
+  "title": "Сохранить удаление отменённого будущего урока",
+  "body": "## Задача\n\n[Issue #122 — Сохранить удаление отменённого будущего урока](https://github.com/tutor-flow-org/tutorflow/issues/122)\n\n## Результат\n\nОтмена не запрещает удалять будущий урок; история обеих операций сохраняется.\n\n- Разделены проверка версии будущего урока и запрет редактирования отменённого события.\n- Добавлена API-регрессия для актуальной и старой версии, удаления и истории.\n\n## Проверки\n\n- [x] Критерии задач проверены.\n- [x] Авторское ревью проведено.",
+  "state": "closed",
+  "draft": false,
+  "created_at": "2026-11-27T18:40:17Z",
+  "updated_at": "2026-11-27T18:44:09Z",
+  "closed_at": "2026-11-27T18:44:07Z",
+  "merged_at": "2026-11-27T18:44:07Z",
+  "merge_commit_sha": "c008e2c6ff5585e51ad920abda5e2bce8faaddaa",
+  "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/123",
+  "author": "qubeyond",
+  "base": {
+    "ref": "dev",
+    "sha": "8c03e2aec8cf5ba28ef32b5ff2250ca654aa6b0b"
+  },
+  "head": {
+    "ref": "fix/scheduling/issue-122",
+    "sha": "8fe016adcddca16baa5f17781cbf7e3b31c72b34"
+  },
+  "files": [
+    {
+      "filename": "backend/app/modules/scheduling/domain/lessons.py",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 7
+    },
+    {
+      "filename": "backend/tests/test_lesson_changes_api.py",
+      "status": "modified",
+      "additions": 26,
+      "deletions": 0
+    },
+    {
+      "filename": "tests/rule-map.json",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1
+    }
+  ],
+  "conversation": [],
+  "reviews": [
+    {
+      "body": "Авторское ревью: регрессия сначала воспроизведена ответом 409 вместо 204. После исправления проходят 13 адресных тестов и штатная PR-проверка. Проверены старая версия, запрет изменения начавшегося урока и история created → cancelled → deleted. Права и транзакция остаются в существующем сценарии. Это проверка автора.",
+      "submitted_at": "2026-11-27T18:40:21Z",
+      "state": "COMMENTED",
+      "commit_id": "8fe016adcddca16baa5f17781cbf7e3b31c72b34",
+      "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/123#pullrequestreview-6092184631",
+      "author": "qubeyond"
+    }
+  ],
+  "review_comments": [],
+  "commits": [
+    {
+      "sha": "8fe016adcddca16baa5f17781cbf7e3b31c72b34",
+      "message": "fix(scheduling): разрешить удаление отменённого будущего урока (Issue #122)",
+      "author": "qubeyond",
+      "date": "2026-11-27T18:39:49Z"
+    }
+  ],
+  "destination_repositories": [
+    "backend",
+    "ops"
+  ],
+  "migration_resolution": {
+    "note": "Включён в перенесённую историю.",
+    "continuation": ""
+  }
+}

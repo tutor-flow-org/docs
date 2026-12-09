@@ -1,0 +1,70 @@
+{
+  "number": 24,
+  "title": "Проверять новые требования из head PR доверенным кодом",
+  "body": "## Задача\n\n[Issue tutor-flow-org/agents#3 — Проверять новые требования из head PR доверенным кодом](https://github.com/tutor-flow-org/agents/issues/3)\n\n## Результат\n\nДоверенный валидатор принимает новые требования рабочей ветки до merge, сохраняя выполнение проверяющего кода из dev.\n\n- Markdown UC/BR читается из точного head через Git API во временный каталог; код и другие файлы PR не загружаются.\n- Контракт PR, BR и родительского UC проверяется по этому снимку; сохранена защита от изменения head.\n- Добавлены проверки новых ID, изоляции кода, symlink, неполного дерева и ограничений объёма документов.\n\n## Проверки\n\n- [x] Критерии задач проверены.\n- [x] Авторское ревью проведено.",
+  "state": "closed",
+  "draft": false,
+  "created_at": "2026-11-25T08:42:26Z",
+  "updated_at": "2026-11-25T08:47:36Z",
+  "closed_at": "2026-11-25T08:47:33Z",
+  "merged_at": "2026-11-25T08:47:33Z",
+  "merge_commit_sha": "d1dded846ecf258eff289eaaf6b7ca49d9425149",
+  "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/24",
+  "author": "qubeyond",
+  "base": {
+    "ref": "dev",
+    "sha": "9be85adb9434d39ce9fd128f3c430f7090d1ae87"
+  },
+  "head": {
+    "ref": "fix/tooling/issue-23",
+    "sha": "33233a1bd35f0d8ad8442df10fb6970c818e8272"
+  },
+  "files": [
+    {
+      "filename": ".github/README.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": "scripts/check.py",
+      "status": "modified",
+      "additions": 112,
+      "deletions": 15
+    },
+    {
+      "filename": "scripts/test_checks.py",
+      "status": "modified",
+      "additions": 129,
+      "deletions": 1
+    }
+  ],
+  "conversation": [],
+  "reviews": [
+    {
+      "body": "Авторское ревью агента: из head читаются только ограниченные Markdown-файлы, без checkout или исполнения кода PR. Проверены новые ID и полный контракт родителя/подзадачи, symlink, неполное дерево и ограничения объёма. 48 регрессий и штатный PR-check прошли; живой Git API прочитал BR-076 из ветки UC-002. Независимого ревью не было.",
+      "submitted_at": "2026-11-25T08:42:30Z",
+      "state": "COMMENTED",
+      "commit_id": "33233a1bd35f0d8ad8442df10fb6970c818e8272",
+      "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/24#pullrequestreview-6054307875",
+      "author": "qubeyond"
+    }
+  ],
+  "review_comments": [],
+  "commits": [
+    {
+      "sha": "33233a1bd35f0d8ad8442df10fb6970c818e8272",
+      "message": "fix(tooling): требования из head PR без выполнения его кода (Issue #23)",
+      "author": "qubeyond",
+      "date": "2026-11-25T08:41:00Z"
+    }
+  ],
+  "destination_repositories": [
+    ".github",
+    "agents"
+  ],
+  "migration_resolution": {
+    "note": "Включён в перенесённую историю.",
+    "continuation": ""
+  }
+}

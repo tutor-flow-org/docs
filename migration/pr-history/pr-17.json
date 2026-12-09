@@ -1,0 +1,63 @@
+{
+  "number": 17,
+  "title": "Исправить проверку заголовков Dependabot",
+  "body": "## Задача\n\n[Issue tutor-flow-org/.github#3 — Исправить проверку заголовков Dependabot](https://github.com/tutor-flow-org/.github/issues/3)\n\n## Результат\n\nПроверка принимает автоматически выбранный стиль заголовков подлинного Dependabot.\n\n- Убрано ошибочное требование префикса Bump; сохранены проверки bot ID, типа аккаунта, репозитория и ветки.\n- Добавлены регрессии реальных Conventional Commits заголовков и пустых полей.\n\n## Проверки\n\n- [x] Критерии задач проверены.\n- [x] Авторское ревью проведено.",
+  "state": "closed",
+  "draft": false,
+  "created_at": "2026-11-25T07:37:56Z",
+  "updated_at": "2026-11-25T07:40:54Z",
+  "closed_at": "2026-11-25T07:40:52Z",
+  "merged_at": "2026-11-25T07:40:52Z",
+  "merge_commit_sha": "d4cf61228942b7c10b3bce74db20118822acbb69",
+  "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/17",
+  "author": "qubeyond",
+  "base": {
+    "ref": "dev",
+    "sha": "b882fa614dffce234fcd3a458086aebcf200e4a7"
+  },
+  "head": {
+    "ref": "fix/tooling/issue-16",
+    "sha": "dd99b6ba252ce3602b8ebd10af30cb943116fd0d"
+  },
+  "files": [
+    {
+      "filename": "scripts/check.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2
+    },
+    {
+      "filename": "scripts/test_checks.py",
+      "status": "modified",
+      "additions": 13,
+      "deletions": 1
+    }
+  ],
+  "conversation": [],
+  "reviews": [
+    {
+      "body": "Авторское ревью агента: исключение доступно только подлинному bot ID Dependabot в ветке того же репозитория. Проверены реальные заголовки двух созданных обновлений, пустые поля и поддельная идентификация. 42 адресные регрессии прошли. Независимое ревью не проводилось.",
+      "submitted_at": "2026-11-25T07:39:00Z",
+      "state": "COMMENTED",
+      "commit_id": "dd99b6ba252ce3602b8ebd10af30cb943116fd0d",
+      "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/17#pullrequestreview-6053576637",
+      "author": "qubeyond"
+    }
+  ],
+  "review_comments": [],
+  "commits": [
+    {
+      "sha": "dd99b6ba252ce3602b8ebd10af30cb943116fd0d",
+      "message": "fix(tooling): стандартные заголовки подлинного Dependabot (Issue #16)",
+      "author": "qubeyond",
+      "date": "2026-11-25T07:37:30Z"
+    }
+  ],
+  "destination_repositories": [
+    "agents"
+  ],
+  "migration_resolution": {
+    "note": "Включён в перенесённую историю.",
+    "continuation": ""
+  }
+}

@@ -1,0 +1,3283 @@
+{
+  "number": 202,
+  "title": "Интегрировать существующий интерфейс кабинетов с актуальным API",
+  "body": "## Задача\n\n[Issue #191 — Интегрировать существующий интерфейс кабинетов с актуальным API](https://github.com/tutor-flow-org/tutorflow/issues/191)\n\n## Результат\n\n- Рабочие роли, регистрация, вход, сессия, профиль, приглашения и доступы; demo отделён от live API.\n- Карточки учеников, учебные профили, группы с персональными ценами и серверной общей стоимостью.\n- Настройки занятий, личные блоки, индивидуальные и групповые уроки, еженедельные серии; перенос, отмена, поимённая посещаемость, предупреждения о пересечениях.\n- Управление серией с предварительной оценкой влияния, пауза/возобновление, прекращение; публикации доступности, рассмотрение записей, запросы изменения и согласования участниками.\n- Личный банк UC-011, базовый конструктор UC-012, назначение и просмотр снимка работ UC-013 через актуальный API.\n\n## Проверки\n\n- [x] TypeScript, ESLint, Vitest (374 теста в 65 файлах), production build.\n- [x] `./scripts/dev.sh check spec`, `format-check code`, `git diff --check`.\n- [x] Playwright: 4 сценария с реальным backend и изолированной PostgreSQL. Регистрация и профиль, параллельные правки, блоки календаря, карточки, учебный профиль, группа, групповая серия и preview+пауза; материал с файлом, тест и назначение; приглашение ученика, публикация слота, запись с одобрением, запрос отмены и отзыв.\n- [x] Проверены критерии базового подключения #191; тематические задачи остаются открытыми.\n- [x] Авторское ревью: сверены границы #191, контракты, тесты, отсутствие конфликтов и актуальность dev.\n- [x] Мобильный smoke лендинга (390 px, без горизонтальной прокрутки), переход фокуса клавишей Tab. Полная проверка мобильных кабинетов остаётся в тематических Issues.\n\n## Границы текущего PR\n\nНе заявляется полное выполнение тематических Issues #192–198. Личные блоки пока отображаются списком; свободные окна не выдумываются по условным часам. Произвольный состав занятия без группы, расширенные правила создания и редактирования серий, все варианты согласования и доступности, расширенный банк вопросов, форматирование и назначение из контекста урока остаются тематическими задачами. Прохождение тестов, проверка результатов, финансы, прогресс и AI не подменяются демоданными. Не все операции и роли проверены браузером; README фиксирует ограничения. Сборка проходит с предупреждением Vite о размере чанка.\n\n",
+  "state": "closed",
+  "draft": false,
+  "created_at": "2026-11-29T19:31:48Z",
+  "updated_at": "2026-11-30T05:11:34Z",
+  "closed_at": "2026-11-30T05:11:32Z",
+  "merged_at": "2026-11-30T05:11:32Z",
+  "merge_commit_sha": "eea52055e1c4763f013b5d6eba0555ff1ed114f4",
+  "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/202",
+  "author": "qubeyond",
+  "base": {
+    "ref": "dev",
+    "sha": "fe6810e475cc6dba147a44723466a65afd1d1fd8"
+  },
+  "head": {
+    "ref": "add/frontend/issue-191",
+    "sha": "8fd728a55438f245ae6d0355c93196f355f0708f"
+  },
+  "files": [
+    {
+      "filename": "frontend/README.md",
+      "status": "added",
+      "additions": 41,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/components.json",
+      "status": "added",
+      "additions": 21,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/eslint.config.js",
+      "status": "modified",
+      "additions": 24,
+      "deletions": 4
+    },
+    {
+      "filename": "frontend/index.html",
+      "status": "modified",
+      "additions": 13,
+      "deletions": 2
+    },
+    {
+      "filename": "frontend/package-lock.json",
+      "status": "modified",
+      "additions": 6320,
+      "deletions": 2021
+    },
+    {
+      "filename": "frontend/package.json",
+      "status": "modified",
+      "additions": 30,
+      "deletions": 13
+    },
+    {
+      "filename": "frontend/playwright.config.mjs",
+      "status": "added",
+      "additions": 8,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/3d/.gitkeep",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/demo/features/ai.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/demo/features/finance.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/demo/features/review.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/demo/features/schedule.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/demo/features/students.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/demo/features/trainer.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/demo/teacher-overview.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/favicon.svg",
+      "status": "added",
+      "additions": 8,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/brand/social-card.svg",
+      "status": "added",
+      "additions": 24,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/brand/tyutor-logo.svg",
+      "status": "added",
+      "additions": 21,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/brand/tyutor-mark.svg",
+      "status": "added",
+      "additions": 8,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/fennec/ai_sparkles.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/fennec/calendar.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/fennec/hero-600.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/fennec/hero.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/fennec/payments.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/fennec/tasks.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/icons/ai-sparkles.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/icons/calendar.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/icons/checklist.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/icons/payments.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/tutorflow-cat-transparent.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/previews/finance.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/previews/overview.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/previews/schedule.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/previews/tasks.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/og-image.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/robots.txt",
+      "status": "added",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/student-main/planner-600.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/student-main/planner.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/student-materials/books-600.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/student-materials/books.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/student-progress/trophy-600.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/student-progress/trophy.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/student-tasks/checklist-600.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/student-tasks/checklist.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/student-test-modal/flashcards-400.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/student-test-modal/flashcards.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/student-trainer/target-600.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/student-trainer/target.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/scripts/check.sh",
+      "status": "added",
+      "additions": 16,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/App.test.tsx",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 8
+    },
+    {
+      "filename": "frontend/src/App.tsx",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 174
+    },
+    {
+      "filename": "frontend/src/Cabinet.tsx",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 133
+    },
+    {
+      "filename": "frontend/src/CalendarPanel.tsx",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 204
+    },
+    {
+      "filename": "frontend/src/api.test.ts",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 68
+    },
+    {
+      "filename": "frontend/src/api.ts",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 123
+    },
+    {
+      "filename": "frontend/src/app/App.module.css",
+      "status": "added",
+      "additions": 66,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/app/App.tsx",
+      "status": "added",
+      "additions": 34,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/app/LegalPage.module.css",
+      "status": "added",
+      "additions": 60,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/app/LegalPage.tsx",
+      "status": "added",
+      "additions": 41,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/app/legal.test.ts",
+      "status": "added",
+      "additions": 15,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/app/legal.ts",
+      "status": "added",
+      "additions": 9,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/app/router.ts",
+      "status": "added",
+      "additions": 30,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/CabinetApp.tsx",
+      "status": "added",
+      "additions": 75,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/api/assignments.test.ts",
+      "status": "added",
+      "additions": 102,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/api/assignments.ts",
+      "status": "added",
+      "additions": 70,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/api/calendarBlocks.ts",
+      "status": "added",
+      "additions": 33,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/api/groups.ts",
+      "status": "added",
+      "additions": 43,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/api/interactiveTests.test.ts",
+      "status": "added",
+      "additions": 76,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/api/interactiveTests.ts",
+      "status": "added",
+      "additions": 75,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/api/lessonCommands.test.ts",
+      "status": "added",
+      "additions": 92,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/api/lessonRequests.ts",
+      "status": "added",
+      "additions": 131,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/api/lessons.test.ts",
+      "status": "added",
+      "additions": 108,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/api/lessons.ts",
+      "status": "added",
+      "additions": 396,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/api/participantSchedule.test.ts",
+      "status": "added",
+      "additions": 108,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/api/participantSchedule.ts",
+      "status": "added",
+      "additions": 166,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/api/seriesOperations.test.ts",
+      "status": "added",
+      "additions": 137,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/api/seriesOperations.ts",
+      "status": "added",
+      "additions": 129,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/api/students.test.ts",
+      "status": "added",
+      "additions": 165,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/api/students.ts",
+      "status": "added",
+      "additions": 186,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/api/teacherAvailability.test.ts",
+      "status": "added",
+      "additions": 73,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/api/teacherAvailability.ts",
+      "status": "added",
+      "additions": 90,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/api/teachingSettings.ts",
+      "status": "added",
+      "additions": 13,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/api/works.test.ts",
+      "status": "added",
+      "additions": 83,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/api/works.ts",
+      "status": "added",
+      "additions": 101,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/content/cabinet.ru.ts",
+      "status": "added",
+      "additions": 1341,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/content/lessons.ru.ts",
+      "status": "added",
+      "additions": 144,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/data/index.ts",
+      "status": "added",
+      "additions": 414,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/data/studentNotes.test.ts",
+      "status": "added",
+      "additions": 86,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/data/useSchedule.ts",
+      "status": "added",
+      "additions": 7,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/data/useStudents.ts",
+      "status": "added",
+      "additions": 7,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/layout/CabinetShell.tsx",
+      "status": "added",
+      "additions": 67,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/layout/Sidebar.tsx",
+      "status": "added",
+      "additions": 74,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/layout/Topbar.tsx",
+      "status": "added",
+      "additions": 162,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/layout/layout.module.css",
+      "status": "added",
+      "additions": 592,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/layout/roleOfPath.ts",
+      "status": "added",
+      "additions": 5,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/mocks/finance.ts",
+      "status": "added",
+      "additions": 48,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/mocks/people.ts",
+      "status": "added",
+      "additions": 263,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/mocks/schedule.ts",
+      "status": "added",
+      "additions": 161,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/mocks/student.ts",
+      "status": "added",
+      "additions": 30,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/mocks/studentDetails.ts",
+      "status": "added",
+      "additions": 431,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/mocks/studentHome.ts",
+      "status": "added",
+      "additions": 23,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/mocks/teacher.ts",
+      "status": "added",
+      "additions": 34,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/mocks/types.ts",
+      "status": "added",
+      "additions": 228,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/cardColor.test.ts",
+      "status": "added",
+      "additions": 8,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/cardColor.ts",
+      "status": "added",
+      "additions": 9,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/dates.test.ts",
+      "status": "added",
+      "additions": 70,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/dates.ts",
+      "status": "added",
+      "additions": 96,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/finance.test.ts",
+      "status": "added",
+      "additions": 189,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/finance.ts",
+      "status": "added",
+      "additions": 94,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/format.test.ts",
+      "status": "added",
+      "additions": 56,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/format.ts",
+      "status": "added",
+      "additions": 44,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/freeSlots.test.ts",
+      "status": "added",
+      "additions": 41,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/freeSlots.ts",
+      "status": "added",
+      "additions": 22,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/instant.test.ts",
+      "status": "added",
+      "additions": 9,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/instant.ts",
+      "status": "added",
+      "additions": 17,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/lessons.test.ts",
+      "status": "added",
+      "additions": 98,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/lessons.ts",
+      "status": "added",
+      "additions": 101,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/liveLesson.test.ts",
+      "status": "added",
+      "additions": 66,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/liveLesson.ts",
+      "status": "added",
+      "additions": 58,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/liveOverview.test.ts",
+      "status": "added",
+      "additions": 56,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/liveOverview.ts",
+      "status": "added",
+      "additions": 46,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/materials.test.ts",
+      "status": "added",
+      "additions": 40,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/materials.ts",
+      "status": "added",
+      "additions": 61,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/motion.test.ts",
+      "status": "added",
+      "additions": 23,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/motion.ts",
+      "status": "added",
+      "additions": 8,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/newLesson.test.ts",
+      "status": "added",
+      "additions": 180,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/newLesson.ts",
+      "status": "added",
+      "additions": 120,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/newStudent.test.ts",
+      "status": "added",
+      "additions": 124,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/newStudent.ts",
+      "status": "added",
+      "additions": 98,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/overview.test.ts",
+      "status": "added",
+      "additions": 135,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/overview.ts",
+      "status": "added",
+      "additions": 72,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/plural.test.ts",
+      "status": "added",
+      "additions": 18,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/plural.ts",
+      "status": "added",
+      "additions": 8,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/scheduleLayout.test.ts",
+      "status": "added",
+      "additions": 150,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/scheduleLayout.ts",
+      "status": "added",
+      "additions": 100,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/scheduleRange.test.ts",
+      "status": "added",
+      "additions": 51,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/scheduleRange.ts",
+      "status": "added",
+      "additions": 60,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/studentAlerts.test.ts",
+      "status": "added",
+      "additions": 26,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/studentAlerts.ts",
+      "status": "added",
+      "additions": 31,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/studentAssignments.test.ts",
+      "status": "added",
+      "additions": 101,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/studentAssignments.ts",
+      "status": "added",
+      "additions": 56,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/studentHome.test.ts",
+      "status": "added",
+      "additions": 103,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/studentHome.ts",
+      "status": "added",
+      "additions": 52,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/studentMaterials.test.ts",
+      "status": "added",
+      "additions": 66,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/studentMaterials.ts",
+      "status": "added",
+      "additions": 32,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/studentNotes.ts",
+      "status": "added",
+      "additions": 26,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/studentOverview.test.ts",
+      "status": "added",
+      "additions": 48,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/studentOverview.ts",
+      "status": "added",
+      "additions": 19,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/studentPayments.test.ts",
+      "status": "added",
+      "additions": 17,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/studentPayments.ts",
+      "status": "added",
+      "additions": 11,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/studentProgressView.test.ts",
+      "status": "added",
+      "additions": 89,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/studentProgressView.ts",
+      "status": "added",
+      "additions": 47,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/studentTasks.test.ts",
+      "status": "added",
+      "additions": 135,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/studentTasks.ts",
+      "status": "added",
+      "additions": 110,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/students.test.ts",
+      "status": "added",
+      "additions": 264,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/students.ts",
+      "status": "added",
+      "additions": 157,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/time.ts",
+      "status": "added",
+      "additions": 14,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/trainer.test.ts",
+      "status": "added",
+      "additions": 42,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/trainer.ts",
+      "status": "added",
+      "additions": 19,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/week.test.ts",
+      "status": "added",
+      "additions": 32,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/week.ts",
+      "status": "added",
+      "additions": 18,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/zoned.test.ts",
+      "status": "added",
+      "additions": 35,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/model/zoned.ts",
+      "status": "added",
+      "additions": 75,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/ExamPage.tsx",
+      "status": "added",
+      "additions": 127,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/HomeworkPage.tsx",
+      "status": "added",
+      "additions": 30,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/ProgressPage.tsx",
+      "status": "added",
+      "additions": 42,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/ReviewPage.tsx",
+      "status": "added",
+      "additions": 55,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/StudentHomePage.tsx",
+      "status": "added",
+      "additions": 184,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/TasksBank.tsx",
+      "status": "added",
+      "additions": 217,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/TasksCreate.tsx",
+      "status": "added",
+      "additions": 36,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/TasksMine.tsx",
+      "status": "added",
+      "additions": 223,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/TasksPage.tsx",
+      "status": "added",
+      "additions": 65,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/TrainerPage.tsx",
+      "status": "added",
+      "additions": 505,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/finance/ByStudentCard.tsx",
+      "status": "added",
+      "additions": 67,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/finance/DebtsCard.tsx",
+      "status": "added",
+      "additions": 159,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/finance/FinancePage.tsx",
+      "status": "added",
+      "additions": 118,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/finance/IncomeChart.tsx",
+      "status": "added",
+      "additions": 142,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/finance/MoneyTiles.tsx",
+      "status": "added",
+      "additions": 62,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/finance/OperationsCard.tsx",
+      "status": "added",
+      "additions": 139,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/finance/RecordPaymentDialog.tsx",
+      "status": "added",
+      "additions": 69,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/finance/finance.module.css",
+      "status": "added",
+      "additions": 785,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/finance/model/attention.test.ts",
+      "status": "added",
+      "additions": 42,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/finance/model/attention.ts",
+      "status": "added",
+      "additions": 31,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/finance/useFinanceUrl.ts",
+      "status": "added",
+      "additions": 12,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/groups/LiveGroupsPage.tsx",
+      "status": "added",
+      "additions": 551,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/learn/MaterialsPage.tsx",
+      "status": "added",
+      "additions": 127,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/learn/Ring.tsx",
+      "status": "added",
+      "additions": 62,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/learn/chunky.ts",
+      "status": "added",
+      "additions": 9,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/learn/learn.module.css",
+      "status": "added",
+      "additions": 212,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/learn/learn.ru.ts",
+      "status": "added",
+      "additions": 163,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/overview/AttentionCard.tsx",
+      "status": "added",
+      "additions": 109,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/overview/ExamsCard.tsx",
+      "status": "added",
+      "additions": 74,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/overview/Greeting.tsx",
+      "status": "added",
+      "additions": 51,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/overview/LiveOverviewPage.tsx",
+      "status": "added",
+      "additions": 219,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/overview/MainHeading.tsx",
+      "status": "added",
+      "additions": 16,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/overview/OverviewHighlights.tsx",
+      "status": "added",
+      "additions": 57,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/overview/OverviewPage.tsx",
+      "status": "added",
+      "additions": 41,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/overview/OverviewSection.tsx",
+      "status": "added",
+      "additions": 22,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/overview/TodayCard.tsx",
+      "status": "added",
+      "additions": 176,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/overview/WeekCard.tsx",
+      "status": "added",
+      "additions": 49,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/overview/overview.module.css",
+      "status": "added",
+      "additions": 565,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/pages.module.css",
+      "status": "added",
+      "additions": 309,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/review/ExtendedReview.tsx",
+      "status": "added",
+      "additions": 302,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/review/ReviewDetail.tsx",
+      "status": "added",
+      "additions": 210,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/review/ReviewPanel.tsx",
+      "status": "added",
+      "additions": 140,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/review/model/reviewDraft.test.ts",
+      "status": "added",
+      "additions": 49,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/review/model/reviewDraft.ts",
+      "status": "added",
+      "additions": 33,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/review/review.module.css",
+      "status": "added",
+      "additions": 561,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/schedule/DayView.tsx",
+      "status": "added",
+      "additions": 111,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/schedule/FreeSlot.tsx",
+      "status": "added",
+      "additions": 31,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/schedule/LessonBlock.tsx",
+      "status": "added",
+      "additions": 40,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/schedule/LessonDetails.tsx",
+      "status": "added",
+      "additions": 155,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/schedule/LessonMeta.tsx",
+      "status": "added",
+      "additions": 49,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/schedule/LessonSheet.tsx",
+      "status": "added",
+      "additions": 183,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/schedule/ListView.tsx",
+      "status": "added",
+      "additions": 73,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/schedule/MonthView.tsx",
+      "status": "added",
+      "additions": 93,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/schedule/NewLessonSheet.tsx",
+      "status": "added",
+      "additions": 614,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/schedule/ScheduleFilters.tsx",
+      "status": "added",
+      "additions": 117,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/schedule/ScheduleHeader.tsx",
+      "status": "added",
+      "additions": 102,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/schedule/SchedulePage.tsx",
+      "status": "added",
+      "additions": 117,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/schedule/StudentCombobox.tsx",
+      "status": "added",
+      "additions": 89,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/schedule/WeekView.tsx",
+      "status": "added",
+      "additions": 145,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/schedule/lesson-details.module.css",
+      "status": "added",
+      "additions": 341,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/schedule/live/CalendarBlocks.tsx",
+      "status": "added",
+      "additions": 157,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/schedule/live/LessonPanels.tsx",
+      "status": "added",
+      "additions": 588,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/schedule/live/LiveLessonSheet.tsx",
+      "status": "added",
+      "additions": 417,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/schedule/live/LiveNewLessonSheet.tsx",
+      "status": "added",
+      "additions": 482,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/schedule/live/LiveSchedulePage.tsx",
+      "status": "added",
+      "additions": 187,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/schedule/live/SeriesOperations.tsx",
+      "status": "added",
+      "additions": 522,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/schedule/live/TeacherAvailability.tsx",
+      "status": "added",
+      "additions": 532,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/schedule/live/livePeople.ts",
+      "status": "added",
+      "additions": 37,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/schedule/live/useLiveSchedule.test.ts",
+      "status": "added",
+      "additions": 27,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/schedule/live/useLiveSchedule.ts",
+      "status": "added",
+      "additions": 73,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/schedule/schedule.module.css",
+      "status": "added",
+      "additions": 757,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/schedule/schedulePeople.ts",
+      "status": "added",
+      "additions": 55,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/schedule/scheduleStyle.ts",
+      "status": "added",
+      "additions": 9,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/schedule/useScheduleUrl.ts",
+      "status": "added",
+      "additions": 37,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/settings/LiveSettingsPage.tsx",
+      "status": "added",
+      "additions": 98,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/settings/TeachingSettingsSection.tsx",
+      "status": "added",
+      "additions": 102,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/student-main/StudentLessons.tsx",
+      "status": "added",
+      "additions": 105,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/student-main/student-main.module.css",
+      "status": "added",
+      "additions": 699,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/student-materials/StudentMaterialCard.tsx",
+      "status": "added",
+      "additions": 98,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/student-materials/student-materials.module.css",
+      "status": "added",
+      "additions": 625,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/student-progress/ProgressSummary.tsx",
+      "status": "added",
+      "additions": 97,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/student-progress/TopicMap.tsx",
+      "status": "added",
+      "additions": 112,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/student-progress/WeakTopics.tsx",
+      "status": "added",
+      "additions": 81,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/student-progress/WeeklyResults.tsx",
+      "status": "added",
+      "additions": 90,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/student-progress/student-progress.module.css",
+      "status": "added",
+      "additions": 823,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/student-tasks/AssignmentCard.tsx",
+      "status": "added",
+      "additions": 98,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/student-tasks/AssignmentParts.tsx",
+      "status": "added",
+      "additions": 89,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/student-tasks/AssignmentQueue.tsx",
+      "status": "added",
+      "additions": 80,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/student-tasks/student-tasks.module.css",
+      "status": "added",
+      "additions": 667,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/NewStudentDialog.tsx",
+      "status": "added",
+      "additions": 303,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/PaymentDialog.tsx",
+      "status": "added",
+      "additions": 136,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/RemoveStudentDialog.tsx",
+      "status": "added",
+      "additions": 49,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/StudentSection.tsx",
+      "status": "added",
+      "additions": 18,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/StudentsHeading.tsx",
+      "status": "added",
+      "additions": 11,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/StudentsJournal.tsx",
+      "status": "added",
+      "additions": 428,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/StudentsPage.tsx",
+      "status": "added",
+      "additions": 195,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/StudentsTable.tsx",
+      "status": "added",
+      "additions": 313,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/live/CardForm.tsx",
+      "status": "added",
+      "additions": 97,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/live/LinkField.tsx",
+      "status": "added",
+      "additions": 50,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/live/LiveStudentSheet.tsx",
+      "status": "added",
+      "additions": 121,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/live/LiveStudentsPage.tsx",
+      "status": "added",
+      "additions": 226,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/live/LiveStudentsTable.tsx",
+      "status": "added",
+      "additions": 141,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/live/ParentsSection.tsx",
+      "status": "added",
+      "additions": 171,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/live/ProfilesSection.tsx",
+      "status": "added",
+      "additions": 247,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/live/profilesApi.test.ts",
+      "status": "added",
+      "additions": 75,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/live/profilesApi.ts",
+      "status": "added",
+      "additions": 25,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/live/useLiveStudentsUrl.ts",
+      "status": "added",
+      "additions": 29,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/live/useTeacherStudents.test.ts",
+      "status": "added",
+      "additions": 21,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/live/useTeacherStudents.ts",
+      "status": "added",
+      "additions": 48,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/profile/LessonSummary.tsx",
+      "status": "added",
+      "additions": 108,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/profile/LessonsTab.tsx",
+      "status": "added",
+      "additions": 263,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/profile/MaterialDialog.tsx",
+      "status": "added",
+      "additions": 324,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/profile/MaterialsTab.tsx",
+      "status": "added",
+      "additions": 117,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/profile/NotesTab.tsx",
+      "status": "added",
+      "additions": 173,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/profile/OverviewTab.tsx",
+      "status": "added",
+      "additions": 292,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/profile/PaymentsTab.tsx",
+      "status": "added",
+      "additions": 132,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/profile/ProfileSummary.tsx",
+      "status": "added",
+      "additions": 269,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/profile/RecordDialog.tsx",
+      "status": "added",
+      "additions": 61,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/profile/ResultBars.tsx",
+      "status": "added",
+      "additions": 90,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/profile/StudentProfile.tsx",
+      "status": "added",
+      "additions": 348,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/profile/TasksTab.tsx",
+      "status": "added",
+      "additions": 279,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/profile/overview.module.css",
+      "status": "added",
+      "additions": 552,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/profile/parts.tsx",
+      "status": "added",
+      "additions": 97,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/profile/profile-records.module.css",
+      "status": "added",
+      "additions": 627,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/profile/student-tabs.module.css",
+      "status": "added",
+      "additions": 667,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/students.module.css",
+      "status": "added",
+      "additions": 487,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/students/useStudentsUrl.ts",
+      "status": "added",
+      "additions": 27,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/AssignWorkDialog.tsx",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/AssistantChat.tsx",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/Choice.tsx",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/DraftDock.tsx",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/DraftPanel.tsx",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/LiveAssignmentsPage.tsx",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/LiveTestsPage.tsx",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/LiveWorksPage.tsx",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/PrintDialog.tsx",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/PrintSheet.tsx",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/SaveWorkDialog.tsx",
+      "status": "added",
+      "additions": 219,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/StudentAssignments.tsx",
+      "status": "added",
+      "additions": 112,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/StudyHeading.tsx",
+      "status": "added",
+      "additions": 14,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/TaskView.tsx",
+      "status": "added",
+      "additions": 129,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/player/AnswerInput.tsx",
+      "status": "added",
+      "additions": 248,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/player/TaskPlayer.tsx",
+      "status": "added",
+      "additions": 647,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/player/test-modal.module.css",
+      "status": "added",
+      "additions": 621,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/print.css",
+      "status": "added",
+      "additions": 210,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/tasks.module.css",
+      "status": "added",
+      "additions": 408,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/tests/QuestionEditor.tsx",
+      "status": "added",
+      "additions": 216,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/tests/TestEditor.tsx",
+      "status": "added",
+      "additions": 369,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/tests/model.test.ts",
+      "status": "added",
+      "additions": 78,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/tests/model.ts",
+      "status": "added",
+      "additions": 149,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/works/StudentWorksPage.tsx",
+      "status": "added",
+      "additions": 106,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/works/WorkContent.tsx",
+      "status": "added",
+      "additions": 96,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/works/WorkDetailPanel.tsx",
+      "status": "added",
+      "additions": 193,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/works/WorkForm.tsx",
+      "status": "added",
+      "additions": 234,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/works/model.test.ts",
+      "status": "added",
+      "additions": 34,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/tasks/works/model.ts",
+      "status": "added",
+      "additions": 38,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/trainer/trainer.module.css",
+      "status": "added",
+      "additions": 542,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/useCountdown.ts",
+      "status": "added",
+      "additions": 15,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/session/SessionContext.ts",
+      "status": "added",
+      "additions": 18,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/session/SessionGate.tsx",
+      "status": "added",
+      "additions": 151,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/session/SoonPage.tsx",
+      "status": "added",
+      "additions": 19,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/tasks/analogs.test.ts",
+      "status": "added",
+      "additions": 32,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/tasks/analogs.ts",
+      "status": "added",
+      "additions": 131,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/tasks/assistant.test.ts",
+      "status": "added",
+      "additions": 69,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/tasks/assistant.ts",
+      "status": "added",
+      "additions": 319,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/tasks/bank.ts",
+      "status": "added",
+      "additions": 886,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/tasks/catalog.ts",
+      "status": "added",
+      "additions": 170,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/tasks/chatStore.ts",
+      "status": "added",
+      "additions": 96,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/tasks/check.test.ts",
+      "status": "added",
+      "additions": 83,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/tasks/check.ts",
+      "status": "added",
+      "additions": 111,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/tasks/draft.test.ts",
+      "status": "added",
+      "additions": 40,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/tasks/draft.ts",
+      "status": "added",
+      "additions": 100,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/tasks/learner.ts",
+      "status": "added",
+      "additions": 94,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/tasks/library.test.ts",
+      "status": "added",
+      "additions": 100,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/tasks/library.ts",
+      "status": "added",
+      "additions": 463,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/tasks/practice.test.ts",
+      "status": "added",
+      "additions": 48,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/tasks/practice.ts",
+      "status": "added",
+      "additions": 119,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/tasks/print.ts",
+      "status": "added",
+      "additions": 39,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/tasks/progress.test.ts",
+      "status": "added",
+      "additions": 47,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/tasks/progress.ts",
+      "status": "added",
+      "additions": 141,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/tasks/reviewAi.ts",
+      "status": "added",
+      "additions": 88,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/tasks/tasks.ru.ts",
+      "status": "added",
+      "additions": 356,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/tasks/types.ts",
+      "status": "added",
+      "additions": 59,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/Avatar.tsx",
+      "status": "added",
+      "additions": 26,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/Button.tsx",
+      "status": "added",
+      "additions": 46,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/CabinetLink.tsx",
+      "status": "added",
+      "additions": 26,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/Card.tsx",
+      "status": "added",
+      "additions": 35,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/Chip.tsx",
+      "status": "added",
+      "additions": 12,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/DataTable.tsx",
+      "status": "added",
+      "additions": 21,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/EmptyState.tsx",
+      "status": "added",
+      "additions": 23,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/Icon.tsx",
+      "status": "added",
+      "additions": 53,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/ListRow.tsx",
+      "status": "added",
+      "additions": 38,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/MaterialIcon.tsx",
+      "status": "added",
+      "additions": 36,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/Notifications.tsx",
+      "status": "added",
+      "additions": 29,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/NumberGrid.tsx",
+      "status": "added",
+      "additions": 24,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/PageHead.tsx",
+      "status": "added",
+      "additions": 19,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/Pill.tsx",
+      "status": "added",
+      "additions": 16,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/ProgressBar.tsx",
+      "status": "added",
+      "additions": 18,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/RichText.tsx",
+      "status": "added",
+      "additions": 13,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/RowList.tsx",
+      "status": "added",
+      "additions": 15,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/Stat.tsx",
+      "status": "added",
+      "additions": 51,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/StatTile.tsx",
+      "status": "added",
+      "additions": 65,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/Tabs.module.css",
+      "status": "added",
+      "additions": 61,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/Tabs.tsx",
+      "status": "added",
+      "additions": 54,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/TaskCard.tsx",
+      "status": "added",
+      "additions": 55,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/TruncatedText.tsx",
+      "status": "added",
+      "additions": 15,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/cx.ts",
+      "status": "added",
+      "additions": 3,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/surfaces.module.css",
+      "status": "added",
+      "additions": 67,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/ui.module.css",
+      "status": "added",
+      "additions": 231,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/ui/useMotion.ts",
+      "status": "added",
+      "additions": 42,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/config/env.ts",
+      "status": "added",
+      "additions": 6,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/config/routes.ts",
+      "status": "added",
+      "additions": 35,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/config/site.ts",
+      "status": "added",
+      "additions": 13,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/content/landing-redesign.ru.ts",
+      "status": "added",
+      "additions": 241,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/content/landing.ru.ts",
+      "status": "added",
+      "additions": 689,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/features/auth/api/http.test.ts",
+      "status": "added",
+      "additions": 161,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/features/auth/api/http.ts",
+      "status": "added",
+      "additions": 118,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/features/auth/api/index.ts",
+      "status": "added",
+      "additions": 20,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/features/auth/api/mock.ts",
+      "status": "added",
+      "additions": 65,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/features/auth/api/types.ts",
+      "status": "added",
+      "additions": 63,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/features/signup/model/codeInput.test.ts",
+      "status": "added",
+      "additions": 73,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/features/signup/model/codeInput.ts",
+      "status": "added",
+      "additions": 37,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/features/signup/model/mobileCta.test.ts",
+      "status": "added",
+      "additions": 26,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/features/signup/model/mobileCta.ts",
+      "status": "added",
+      "additions": 18,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/features/signup/model/timezone.test.ts",
+      "status": "added",
+      "additions": 21,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/features/signup/model/timezone.ts",
+      "status": "added",
+      "additions": 28,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/features/signup/model/validation.test.ts",
+      "status": "added",
+      "additions": 43,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/features/signup/model/validation.ts",
+      "status": "added",
+      "additions": 63,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/features/signup/model/wizard.test.ts",
+      "status": "added",
+      "additions": 313,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/features/signup/model/wizard.ts",
+      "status": "added",
+      "additions": 383,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/features/signup/ui/CodeInput.tsx",
+      "status": "added",
+      "additions": 90,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/features/signup/ui/CodeStep.tsx",
+      "status": "added",
+      "additions": 48,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/features/signup/ui/ContactStep.tsx",
+      "status": "added",
+      "additions": 128,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/features/signup/ui/DoneStep.tsx",
+      "status": "added",
+      "additions": 42,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/features/signup/ui/FieldError.tsx",
+      "status": "added",
+      "additions": 9,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/features/signup/ui/LoginStep.tsx",
+      "status": "added",
+      "additions": 71,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/features/signup/ui/ModeTabs.tsx",
+      "status": "added",
+      "additions": 29,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/features/signup/ui/PasswordField.tsx",
+      "status": "added",
+      "additions": 57,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/features/signup/ui/ProfileStep.tsx",
+      "status": "added",
+      "additions": 89,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/features/signup/ui/ProgressBar.tsx",
+      "status": "added",
+      "additions": 13,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/features/signup/ui/ResetSteps.tsx",
+      "status": "added",
+      "additions": 110,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/features/signup/ui/SignupCta.tsx",
+      "status": "added",
+      "additions": 37,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/features/signup/ui/SignupWizard.tsx",
+      "status": "added",
+      "additions": 50,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/features/signup/ui/signupStart.ts",
+      "status": "added",
+      "additions": 15,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/features/signup/ui/useSecondsLeft.ts",
+      "status": "added",
+      "additions": 12,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/features/signup/ui/useSignupWizard.ts",
+      "status": "added",
+      "additions": 34,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/features/signup/ui/wizard.module.css",
+      "status": "added",
+      "additions": 310,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/index.css",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 61
+    },
+    {
+      "filename": "frontend/src/landing/BrandLogo.module.css",
+      "status": "added",
+      "additions": 9,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/landing/BrandLogo.tsx",
+      "status": "added",
+      "additions": 17,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/landing/LandingPage.module.css",
+      "status": "added",
+      "additions": 1514,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/landing/LandingPage.tsx",
+      "status": "added",
+      "additions": 600,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/learner/InvitePage.tsx",
+      "status": "added",
+      "additions": 169,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/learner/LearnerApp.tsx",
+      "status": "added",
+      "additions": 87,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/learner/LearnerFrame.tsx",
+      "status": "added",
+      "additions": 109,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/learner/LearnerSchedule.test.ts",
+      "status": "added",
+      "additions": 44,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/learner/LearnerSchedule.tsx",
+      "status": "added",
+      "additions": 189,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/learner/MyCardsPage.tsx",
+      "status": "added",
+      "additions": 179,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/learner/learner.ru.ts",
+      "status": "added",
+      "additions": 72,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/learner/schedule/AvailabilityPanel.tsx",
+      "status": "added",
+      "additions": 279,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/learner/schedule/LessonActions.tsx",
+      "status": "added",
+      "additions": 263,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/learner/schedule/model.test.ts",
+      "status": "added",
+      "additions": 40,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/learner/schedule/model.ts",
+      "status": "added",
+      "additions": 54,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/learner/useAccount.ts",
+      "status": "added",
+      "additions": 35,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/main.tsx",
+      "status": "modified",
+      "additions": 28,
+      "deletions": 4
+    },
+    {
+      "filename": "frontend/src/sections/AiAssistant.module.css",
+      "status": "added",
+      "additions": 254,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/AiAssistant.tsx",
+      "status": "added",
+      "additions": 83,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/Benefits.module.css",
+      "status": "added",
+      "additions": 61,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/Benefits.tsx",
+      "status": "added",
+      "additions": 22,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/Demo.module.css",
+      "status": "added",
+      "additions": 93,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/Demo.tsx",
+      "status": "added",
+      "additions": 38,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/Faq.module.css",
+      "status": "added",
+      "additions": 213,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/Faq.tsx",
+      "status": "added",
+      "additions": 85,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/FeatureTiles.tsx",
+      "status": "added",
+      "additions": 36,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/Features.module.css",
+      "status": "added",
+      "additions": 292,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/Features.tsx",
+      "status": "added",
+      "additions": 102,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/FinalCta.module.css",
+      "status": "added",
+      "additions": 62,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/FinalCta.tsx",
+      "status": "added",
+      "additions": 26,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/Footer.module.css",
+      "status": "added",
+      "additions": 32,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/Footer.tsx",
+      "status": "added",
+      "additions": 29,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/Header.module.css",
+      "status": "added",
+      "additions": 39,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/Header.tsx",
+      "status": "added",
+      "additions": 30,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/Hero.module.css",
+      "status": "added",
+      "additions": 264,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/Hero.tsx",
+      "status": "added",
+      "additions": 56,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/HeroCards.tsx",
+      "status": "added",
+      "additions": 30,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/HowItWorks.module.css",
+      "status": "added",
+      "additions": 291,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/HowItWorks.tsx",
+      "status": "added",
+      "additions": 69,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/MobileCta.module.css",
+      "status": "added",
+      "additions": 29,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/MobileCta.tsx",
+      "status": "added",
+      "additions": 42,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/Phone.tsx",
+      "status": "added",
+      "additions": 54,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/Pricing.module.css",
+      "status": "added",
+      "additions": 235,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/Pricing.tsx",
+      "status": "added",
+      "additions": 61,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/RoleChooser.module.css",
+      "status": "added",
+      "additions": 101,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/RoleChooser.tsx",
+      "status": "added",
+      "additions": 94,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/SignupSection.module.css",
+      "status": "added",
+      "additions": 81,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/SignupSection.tsx",
+      "status": "added",
+      "additions": 61,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/Telegram.module.css",
+      "status": "added",
+      "additions": 164,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/Telegram.tsx",
+      "status": "added",
+      "additions": 25,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/Testimonials.module.css",
+      "status": "added",
+      "additions": 199,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/Testimonials.tsx",
+      "status": "added",
+      "additions": 101,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/Ticker.module.css",
+      "status": "added",
+      "additions": 50,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/sections/Ticker.tsx",
+      "status": "added",
+      "additions": 22,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/analytics/track.ts",
+      "status": "added",
+      "additions": 19,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/api/client.test.ts",
+      "status": "added",
+      "additions": 193,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/api/client.ts",
+      "status": "added",
+      "additions": 215,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/decor/Object3D.module.css",
+      "status": "added",
+      "additions": 13,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/decor/Object3D.tsx",
+      "status": "added",
+      "additions": 31,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/decor/RotatingBadge.module.css",
+      "status": "added",
+      "additions": 40,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/decor/RotatingBadge.tsx",
+      "status": "added",
+      "additions": 33,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/decor/Scribble.module.css",
+      "status": "added",
+      "additions": 22,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/decor/Scribble.tsx",
+      "status": "added",
+      "additions": 51,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/decor/objectFallbacks.tsx",
+      "status": "added",
+      "additions": 122,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/lib/carousel.test.ts",
+      "status": "added",
+      "additions": 20,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/lib/carousel.ts",
+      "status": "added",
+      "additions": 9,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/lib/cycle.test.ts",
+      "status": "added",
+      "additions": 26,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/lib/cycle.ts",
+      "status": "added",
+      "additions": 21,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/lib/utils.ts",
+      "status": "added",
+      "additions": 6,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/BrandMark.module.css",
+      "status": "added",
+      "additions": 9,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/BrandMark.tsx",
+      "status": "added",
+      "additions": 20,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/Button.module.css",
+      "status": "added",
+      "additions": 71,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/Button.tsx",
+      "status": "added",
+      "additions": 24,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/GlassCard.module.css",
+      "status": "added",
+      "additions": 13,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/GlassCard.tsx",
+      "status": "added",
+      "additions": 6,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/GradientIcon.module.css",
+      "status": "added",
+      "additions": 31,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/GradientIcon.tsx",
+      "status": "added",
+      "additions": 27,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/Lines.tsx",
+      "status": "added",
+      "additions": 10,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/Logo.module.css",
+      "status": "added",
+      "additions": 28,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/Logo.tsx",
+      "status": "added",
+      "additions": 12,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/SectionHeading.module.css",
+      "status": "added",
+      "additions": 22,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/SectionHeading.tsx",
+      "status": "added",
+      "additions": 15,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/Tag.module.css",
+      "status": "added",
+      "additions": 11,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/Tag.tsx",
+      "status": "added",
+      "additions": 5,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/icon.ts",
+      "status": "added",
+      "additions": 12,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/kit/avatar.tsx",
+      "status": "added",
+      "additions": 50,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/kit/badge.tsx",
+      "status": "added",
+      "additions": 39,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/kit/button.tsx",
+      "status": "added",
+      "additions": 53,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/kit/calendar.tsx",
+      "status": "added",
+      "additions": 178,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/kit/card.tsx",
+      "status": "added",
+      "additions": 73,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/kit/chart.tsx",
+      "status": "added",
+      "additions": 313,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/kit/command.module.css",
+      "status": "added",
+      "additions": 12,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/kit/command.tsx",
+      "status": "added",
+      "additions": 164,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/kit/dialog.tsx",
+      "status": "added",
+      "additions": 142,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/kit/dropdown-menu.tsx",
+      "status": "added",
+      "additions": 225,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/kit/input.tsx",
+      "status": "added",
+      "additions": 20,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/kit/popover.tsx",
+      "status": "added",
+      "additions": 71,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/kit/progress.tsx",
+      "status": "added",
+      "additions": 43,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/kit/scroll-area.tsx",
+      "status": "added",
+      "additions": 55,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/kit/select.tsx",
+      "status": "added",
+      "additions": 172,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/kit/separator.tsx",
+      "status": "added",
+      "additions": 27,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/kit/sheet.tsx",
+      "status": "added",
+      "additions": 135,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/kit/sonner.tsx",
+      "status": "added",
+      "additions": 35,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/kit/table.tsx",
+      "status": "added",
+      "additions": 89,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/kit/tabs.tsx",
+      "status": "added",
+      "additions": 51,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/kit/toggle-group.tsx",
+      "status": "added",
+      "additions": 82,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/kit/toggle.tsx",
+      "status": "added",
+      "additions": 45,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/shared/ui/kit/tooltip.tsx",
+      "status": "added",
+      "additions": 52,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/styles/fonts.ts",
+      "status": "added",
+      "additions": 10,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/styles/global.css",
+      "status": "added",
+      "additions": 90,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/styles/tailwind.css",
+      "status": "added",
+      "additions": 111,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/styles/tokens.css",
+      "status": "added",
+      "additions": 292,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/vite-env.d.ts",
+      "status": "added",
+      "additions": 14,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/tests/invitations.spec.mjs",
+      "status": "added",
+      "additions": 161,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/tests/smoke.spec.mjs",
+      "status": "added",
+      "additions": 74,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/tsconfig.app.json",
+      "status": "added",
+      "additions": 23,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/tsconfig.json",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 10
+    },
+    {
+      "filename": "frontend/tsconfig.node.json",
+      "status": "added",
+      "additions": 19,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/vite.config.ts",
+      "status": "modified",
+      "additions": 22,
+      "deletions": 3
+    },
+    {
+      "filename": "frontend/vite/html-meta.ts",
+      "status": "added",
+      "additions": 20,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/vite/objects3d.ts",
+      "status": "added",
+      "additions": 23,
+      "deletions": 0
+    },
+    {
+      "filename": "tests/e2e/participant-booking.spec.ts",
+      "status": "added",
+      "additions": 141,
+      "deletions": 0
+    },
+    {
+      "filename": "tests/e2e/start.spec.ts",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1
+    },
+    {
+      "filename": "tests/e2e/teacher-workspace.spec.ts",
+      "status": "modified",
+      "additions": 100,
+      "deletions": 29
+    },
+    {
+      "filename": "tests/e2e/teaching-materials.spec.ts",
+      "status": "added",
+      "additions": 77,
+      "deletions": 0
+    },
+    {
+      "filename": "tests/rule-map.json",
+      "status": "modified",
+      "additions": 64,
+      "deletions": 0
+    }
+  ],
+  "conversation": [],
+  "reviews": [],
+  "review_comments": [],
+  "commits": [
+    {
+      "sha": "fd0ed947e995bf00062daa1b3baf8a8f6bfe6a05",
+      "message": "add(frontend): подключение кабинетов к актуальному API (Issue #191)",
+      "author": "qubeyond",
+      "date": "2026-11-29T19:31:18Z"
+    },
+    {
+      "sha": "c481963216d6a2b291b852e166c86114b9d4f9b5",
+      "message": "fix(frontend): восстановление сценариев и учебная мастерская (Issue #191)",
+      "author": "qubeyond",
+      "date": "2026-11-30T03:50:17Z"
+    },
+    {
+      "sha": "24eace5e48fbec599e5f7f6c9f79250cfd828b2b",
+      "message": "fix(frontend): форматирование сквозного теста (Issue #191)",
+      "author": "qubeyond",
+      "date": "2026-11-30T04:18:36Z"
+    },
+    {
+      "sha": "8fd728a55438f245ae6d0355c93196f355f0708f",
+      "message": "fix(frontend): подключение групп и управления расписанием (Issue #191)",
+      "author": "qubeyond",
+      "date": "2026-11-30T04:34:28Z"
+    }
+  ],
+  "destination_repositories": [
+    "frontend",
+    "ops"
+  ],
+  "migration_resolution": {
+    "note": "Включён в перенесённую историю.",
+    "continuation": ""
+  }
+}

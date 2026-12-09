@@ -1,0 +1,242 @@
+{
+  "number": 128,
+  "title": "UC-010: Взрослый управляет детским входом",
+  "body": "## Задача\n\n[Issue tutor-flow-org/docs#5 — UC-010 — Взрослый управляет детским входом](https://github.com/tutor-flow-org/docs/issues/5)\n\n## Результат\n\nПодключённый взрослый создаёт отдельный детский вход из свободной карточки и управляет им без потери учебной идентичности.\n\n- Сгенерированный логин и пароль, собственная сессия ученика, единственный управляющий, сброс, передача и прекращение управления.\n- Атомарная связь с карточкой, защита от конкурентного подключения, безопасный статус управления и сохранение действующего ответственного за расписание.\n- Миграция 0018, проверка сохранности данных, прав, сессий и сквозных сценариев. Правовые условия production вынесены в отдельную задачу.\n\n## Проверки\n\n- [x] Критерии задач проверены.\n- [x] Сквозной сценарий проверен.\n- [x] Авторское ревью проведено.",
+  "state": "closed",
+  "draft": false,
+  "created_at": "2026-11-28T10:11:54Z",
+  "updated_at": "2026-11-28T12:53:20Z",
+  "closed_at": "2026-11-28T12:53:18Z",
+  "merged_at": "2026-11-28T12:53:17Z",
+  "merge_commit_sha": "f8e410d84c47a11c5193c8e74df35db61c08c057",
+  "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/128",
+  "author": "qubeyond",
+  "base": {
+    "ref": "dev",
+    "sha": "c008e2c6ff5585e51ad920abda5e2bce8faaddaa"
+  },
+  "head": {
+    "ref": "add/uc-010",
+    "sha": "3d7a8e3204b86f76db2527947838049f17470311"
+  },
+  "files": [
+    {
+      "filename": "backend/AGENTS.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/api_v1.py",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/composition.py",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/dependencies.py",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/identity/application/ports.py",
+      "status": "modified",
+      "additions": 11,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/app/modules/identity/application/services/authentication.py",
+      "status": "modified",
+      "additions": 31,
+      "deletions": 2
+    },
+    {
+      "filename": "backend/app/modules/identity/application/services/invited_accounts.py",
+      "status": "modified",
+      "additions": 114,
+      "deletions": 6
+    },
+    {
+      "filename": "backend/app/modules/identity/application/services/registration.py",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/identity/application/services/roles.py",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/identity/application/services/sessions.py",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 3
+    },
+    {
+      "filename": "backend/app/modules/identity/domain/entities.py",
+      "status": "modified",
+      "additions": 31,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/app/modules/identity/domain/values.py",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/identity/infrastructure/persistence/models.py",
+      "status": "modified",
+      "additions": 16,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/app/modules/identity/infrastructure/persistence/repository.py",
+      "status": "modified",
+      "additions": 42,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/app/modules/identity/presentation/http/router.py",
+      "status": "modified",
+      "additions": 21,
+      "deletions": 2
+    },
+    {
+      "filename": "backend/app/modules/identity/presentation/http/schemas.py",
+      "status": "modified",
+      "additions": 17,
+      "deletions": 2
+    },
+    {
+      "filename": "backend/app/modules/identity/presentation/http/session.py",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/identity/public.py",
+      "status": "modified",
+      "additions": 32,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/students/application/contracts.py",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/app/modules/students/application/services/access.py",
+      "status": "modified",
+      "additions": 14,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/app/modules/students/application/services/adult_connections.py",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 14
+    },
+    {
+      "filename": "backend/app/modules/students/application/services/child_accounts.py",
+      "status": "added",
+      "additions": 118,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/modules/students/presentation/http/child_accounts_router.py",
+      "status": "added",
+      "additions": 142,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/app/shared/presentation/problems.py",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/migrations/versions/0018_child_login.py",
+      "status": "added",
+      "additions": 61,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/pyproject.toml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": "backend/tests/test_child_accounts_api.py",
+      "status": "added",
+      "additions": 293,
+      "deletions": 0
+    },
+    {
+      "filename": "backend/tests/test_identity_children.py",
+      "status": "added",
+      "additions": 259,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/modules/identity/business-rules.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2
+    },
+    {
+      "filename": "docs/modules/students/business-rules.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/use-cases/uc-010-manage-child-login.md",
+      "status": "modified",
+      "additions": 20,
+      "deletions": 8
+    },
+    {
+      "filename": "tests/rule-map.json",
+      "status": "modified",
+      "additions": 27,
+      "deletions": 0
+    }
+  ],
+  "conversation": [],
+  "reviews": [],
+  "review_comments": [],
+  "commits": [
+    {
+      "sha": "e4bb3c36f35c61ed63ec656759d0814f6e0ff68d",
+      "message": "add(identity): отдельный детский вход и управление аккаунтом (Issue #124, Issue #125)",
+      "author": "qubeyond",
+      "date": "2026-11-28T10:11:17Z"
+    },
+    {
+      "sha": "3d7a8e3204b86f76db2527947838049f17470311",
+      "message": "add(students): создание детского входа из карточки и сквозные проверки (Issue #126)",
+      "author": "qubeyond",
+      "date": "2026-11-28T10:11:22Z"
+    }
+  ],
+  "destination_repositories": [
+    "backend",
+    "docs",
+    "ops"
+  ],
+  "migration_resolution": {
+    "note": "Включён в перенесённую историю.",
+    "continuation": ""
+  }
+}

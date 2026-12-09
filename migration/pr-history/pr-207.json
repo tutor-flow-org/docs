@@ -1,0 +1,714 @@
+{
+  "number": 207,
+  "title": "Обновление лендинга, тарифов и оформления кабинета ученика",
+  "body": "## Задача\n\nCloses https://github.com/tutor-flow-org/tutorflow/issues/206\n\n## Результат\n\n- Обновлены оформление и адаптивность блоков лендинга.\n- Переработаны модальные окна.\n- Обновлены цены тарифов: Старт — 1900 ₽/мес, Про — 4900 ₽/мес; при годовой оплате скидка 15%.\n- Исправлены фон, боковая панель и слои иллюстрации в кабинете ученика.\n\n## Проверки\n\n- [x] Подтверждены все критерии приёмки Issue.\n- [x] Проведено авторское ревью изменений.",
+  "state": "closed",
+  "draft": false,
+  "created_at": "2026-12-04T19:48:38Z",
+  "updated_at": "2026-12-05T05:24:00Z",
+  "closed_at": "2026-12-05T05:23:57Z",
+  "merged_at": "2026-12-05T05:23:57Z",
+  "merge_commit_sha": "d7e83edd2c952279cd92ddfde831b259056f501b",
+  "html_url": "https://github.com/tutor-flow-org/tutorflow/pull/207",
+  "author": "montclere",
+  "base": {
+    "ref": "dev",
+    "sha": "eea52055e1c4763f013b5d6eba0555ff1ed114f4"
+  },
+  "head": {
+    "ref": "fix/frontend/issue-206",
+    "sha": "753db0529e7bdf65275ef1cfd95e5a8851b53cbd"
+  },
+  "files": [
+    {
+      "filename": "frontend/index.html",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1
+    },
+    {
+      "filename": "frontend/public/landing/assets/ai-modal/decor-bottom.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/ai-modal/decor-top.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/ai-modal/diamond.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/ai-modal/rays.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/brand/tutor-logo.svg",
+      "status": "added",
+      "additions": 5,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/demo-refined/books-and-pens.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/demo-refined/orbit.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/demo-refined/rays.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/demo-refined/tf-tile.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/demo-refined/underline.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/demo-refined/waves.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/faq-final/background.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/faq-final/faq-bubbles.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/faq-final/faq-fennec.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/faq-final/orbit.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/faq-final/rays.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/faq-no-books/background.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/faq-no-books/faq-bubbles.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/faq-no-books/faq-fennec.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/faq-no-books/rays.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/faq/background.svg",
+      "status": "added",
+      "additions": 5,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/faq/faq-dialog-bubbles.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/faq/fennec-study-faq.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/faq/rays.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/finance-modal/decor-bottom.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/finance-modal/decor-top.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/finance-modal/diamond.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/finance-modal/rays.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/hero-refined/ai-stars.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/hero-refined/assignments.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/hero-refined/calendar.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/hero-refined/fennec-study-600.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/hero-refined/fennec-study.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/hero-refined/finance.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/hero/ai-sparkles.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/hero/assignments.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/hero/calendar.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/hero/fennec-study.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/hero/finance-wallet.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/hero/float-blue.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/hero/float-mint.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/hero/logo.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/pricing-refined/pro-robot.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/pricing-refined/start-folder.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/pricing/asset_cta_stars.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/pricing/asset_demo_books_cup.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/pricing/asset_demo_laptop.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/pricing/asset_pro_ai_robot.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/pricing/asset_start_folder.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/pricing/asset_yellow_rays_cta.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/pricing/asset_yellow_rays_pro.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/pricing/asset_yellow_rays_start.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/pricing/asset_yellow_rays_title.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/pro-modal/check.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/pro-modal/title-rays.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/registration-final/background.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/registration-final/checkmark.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/registration-final/mail.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/registration-final/rays.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/registration-final/underline.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/registration/ai_bubble.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/registration/background.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/registration/gift.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/registration/rays.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/registration/study_setup.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/registration/underline.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/reviews-final/avatar-artem.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/reviews-final/avatar-neutral.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/reviews-final/avatar-olga.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/reviews-final/background.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/reviews-final/quote-bubble.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/reviews-final/rays.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/reviews-final/review-bubbles.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/reviews-final/review-stack-heart.webp",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/schedule-modal/decor-bottom.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/schedule-modal/decor-top.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/schedule-modal/diamond.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/schedule-modal/rays.svg",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/tasks-modal/diamond.svg",
+      "status": "added",
+      "additions": 9,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/tasks-modal/rays.svg",
+      "status": "added",
+      "additions": 5,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/tasks-modal/swoosh.svg",
+      "status": "added",
+      "additions": 3,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/testimonials/asset_books_stack.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/testimonials/asset_rays_topright.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/landing/assets/testimonials/asset_speech_like.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/public/startup.css",
+      "status": "added",
+      "additions": 9,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/layout/CabinetShell.tsx",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/cabinet/layout/layout.module.css",
+      "status": "modified",
+      "additions": 21,
+      "deletions": 22
+    },
+    {
+      "filename": "frontend/src/cabinet/pages/trainer/trainer.module.css",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 2
+    },
+    {
+      "filename": "frontend/src/config/site.ts",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 1
+    },
+    {
+      "filename": "frontend/src/content/landing-redesign.ru.ts",
+      "status": "modified",
+      "additions": 37,
+      "deletions": 8
+    },
+    {
+      "filename": "frontend/src/content/landing.ru.ts",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 9
+    },
+    {
+      "filename": "frontend/src/features/signup/ui/wizard.module.css",
+      "status": "modified",
+      "additions": 227,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/landing/AiModal.module.css",
+      "status": "added",
+      "additions": 332,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/landing/DemoRefined.module.css",
+      "status": "added",
+      "additions": 273,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/landing/FaqFooterBlock.module.css",
+      "status": "added",
+      "additions": 485,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/landing/FaqQuestion.tsx",
+      "status": "added",
+      "additions": 49,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/landing/FinanceModal.module.css",
+      "status": "added",
+      "additions": 292,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/landing/LandingPage.module.css",
+      "status": "modified",
+      "additions": 626,
+      "deletions": 4
+    },
+    {
+      "filename": "frontend/src/landing/LandingPage.tsx",
+      "status": "modified",
+      "additions": 829,
+      "deletions": 162
+    },
+    {
+      "filename": "frontend/src/landing/PricingBlock.module.css",
+      "status": "added",
+      "additions": 699,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/landing/PricingRefined.module.css",
+      "status": "added",
+      "additions": 508,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/landing/ProPlanDetails.tsx",
+      "status": "added",
+      "additions": 115,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/landing/ProPlanModal.module.css",
+      "status": "added",
+      "additions": 341,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/landing/RegistrationBlock.module.css",
+      "status": "added",
+      "additions": 249,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/landing/ReviewsFinal.module.css",
+      "status": "added",
+      "additions": 290,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/landing/ScheduleModal.module.css",
+      "status": "added",
+      "additions": 287,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/landing/StartPlanDetails.tsx",
+      "status": "added",
+      "additions": 83,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/landing/StartPlanModal.module.css",
+      "status": "added",
+      "additions": 339,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/landing/TasksModal.module.css",
+      "status": "added",
+      "additions": 324,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/landing/TestimonialsBlock.module.css",
+      "status": "added",
+      "additions": 587,
+      "deletions": 0
+    },
+    {
+      "filename": "frontend/src/styles/tokens.css",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    }
+  ],
+  "conversation": [],
+  "reviews": [],
+  "review_comments": [],
+  "commits": [
+    {
+      "sha": "753db0529e7bdf65275ef1cfd95e5a8851b53cbd",
+      "message": "fix(frontend): обновление лендинга, тарифов и оформления кабинета ученика (Issue #206)",
+      "author": "montclere",
+      "date": "2026-12-04T11:13:54Z"
+    }
+  ],
+  "destination_repositories": [
+    "frontend"
+  ],
+  "migration_resolution": {
+    "note": "Включён в перенесённую историю.",
+    "continuation": ""
+  }
+}
